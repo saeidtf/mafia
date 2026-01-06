@@ -1,5 +1,4 @@
 import { Player } from './player';
-import { Role } from './role';
 
 export type GamePhase = 'Setup' | 'Night' | 'Day' | 'GameOver';
 

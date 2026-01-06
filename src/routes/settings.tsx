@@ -1,14 +1,11 @@
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from '@tanstack/react-router';
 import { useThemeStore } from '../store/themeStore';
 import { Card } from '../components/ui/Card';
-import { BackButton } from '../components/BackButton';
-import { Button } from '../components/ui/Button';
+import { PageLayout } from '../components/layout/PageLayout';
 
 export function SettingsComponent() {
   const { t, i18n } = useTranslation();
-  const navigate = useNavigate();
-  const { theme, setTheme, toggleTheme } = useThemeStore();
+  const { theme, setTheme } = useThemeStore();
 
   const changeLanguage = (lng: string) => {
     i18n.changeLanguage(lng);
@@ -23,19 +20,13 @@ export function SettingsComponent() {
   };
 
   return (
-    <div className="min-h-screen bg-mafia-dark dark:bg-mafia-dark light:bg-gray-50" dir={i18n.language === 'fa' ? 'rtl' : 'ltr'}>
-      {/* Header */}
-      <div className="bg-gradient-to-r from-mafia-primary-dark via-mafia-primary to-mafia-primary-light rounded-b-lg mb-6 py-3 sm:py-4 shadow-lg">
-        <div className="container mx-auto px-4 flex items-center justify-between">
-          <BackButton to="/dashboard" />
-          <h1 className="text-base sm:text-xl lg:text-2xl font-bold text-white text-center flex-1 px-2">
-            {t('pages.settings.title')}
-          </h1>
-          <div className="w-16 sm:w-20"></div>
-        </div>
-      </div>
-
-      <div className="container mx-auto px-4 space-y-6 pb-6">
+    <PageLayout
+      title={t('pages.settings.title')}
+      gradient="primary"
+      showBackButton
+      backTo="/dashboard"
+      containerClassName="space-y-6 pb-6"
+    >
         {/* Language Settings */}
         <Card className="bg-mafia-darker">
           <h2 className="text-xl font-bold text-mafia-text mb-4">{t('pages.settings.language')}</h2>
@@ -105,8 +96,7 @@ export function SettingsComponent() {
             </button>
           </div>
         </Card>
-      </div>
-    </div>
+      </PageLayout>
   );
 }
 

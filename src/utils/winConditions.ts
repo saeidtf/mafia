@@ -1,18 +1,20 @@
 import { Player } from '../types/player';
 import { WinCondition } from '../types/game';
 import { RoleCategory } from '../types/role';
+import { getAlivePlayers } from './playerUtils';
 
 export function checkWinConditions(players: Player[]): WinCondition {
-  const alivePlayers = players.filter((p) => p.status === 'alive');
+  const alivePlayers = getAlivePlayers(players);
   const mafiaAlive = alivePlayers.filter(
     (p) => p.role?.category === 'Mafia'
   ).length;
   const townAlive = alivePlayers.filter(
     (p) => p.role?.category === 'Town'
   ).length;
-  const neutralAlive = alivePlayers.filter(
-    (p) => p.role?.category === 'Neutral'
-  ).length;
+  // neutralAlive is calculated but not used in win conditions yet
+  // const neutralAlive = alivePlayers.filter(
+  //   (p) => p.role?.category === 'Neutral'
+  // ).length;
 
   // Mafia wins if mafia >= town (and no neutrals that need to win)
   if (mafiaAlive >= townAlive && mafiaAlive > 0 && townAlive === 0) {
@@ -52,6 +54,7 @@ export function getAlivePlayersByCategory(
 }
 
 export function getPlayersWithRole(players: Player[], roleId: string): Player[] {
-  return players.filter((p) => p.role?.id === roleId && p.status === 'alive');
+  const alivePlayers = getAlivePlayers(players);
+  return alivePlayers.filter((p) => p.role?.id === roleId);
 }
 

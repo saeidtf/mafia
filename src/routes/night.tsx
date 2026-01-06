@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useNavigate } from '@tanstack/react-router';
+import { useTranslation } from 'react-i18next';
 import { useGameStore } from '../store/gameStore';
 import { useGameActions } from '../hooks/useGameActions';
 import { useMusicStore } from '../store/musicStore';
@@ -8,49 +8,19 @@ import { Card } from '../components/ui/Card';
 import { PlayerCard } from '../components/PlayerCard';
 import { RoleIcon } from '../components/RoleIcon';
 import { ActionHistory } from '../components/ActionHistory';
-import { BackButton } from '../components/BackButton';
+import { PageLayout } from '../components/layout/PageLayout';
+import { GradientButton } from '../components/ui/GradientButton';
 import { MusicPlayer } from '../components/MusicPlayer';
 import { getActiveRolesForNight, requiresTarget } from '../utils/roleEngine';
 
-const abilityTypeLabels: Record<string, string> = {
-  kill: 'کشتن',
-  protect: 'محافظت',
-  investigate: 'بررسی',
-  block: 'مسدود کردن',
-  silence: 'ساکت کردن',
-  recruit: 'دعوت',
-  douse: 'آغشته کردن',
-  watch: 'زیر نظر گرفتن',
-  track: 'ردیابی',
-  transport: 'جابجایی',
-  alert: 'هشدار',
-  bite: 'گاز گرفتن',
-  clean: 'تمیز کردن',
-  forge: 'جعل',
-  frame: 'تهمت',
-  disguise: 'مبدل شدن',
-  blackmail: 'اخاذی',
-  hypnotize: 'هیپنوتیزم',
-  reveal: 'معرفی',
-  execute: 'اعدام',
-  seance: 'صحبت با مرده',
-  revive: 'زنده کردن',
-  remember: 'به یاد آوردن',
-  vest: 'استفاده از جلیقه',
-  infect: 'آلوده کردن',
-  none: 'هیچکدام',
-};
-
 export function NightComponent() {
-  const navigate = useNavigate();
+  const { t } = useTranslation();
   const {
     players,
-    phase,
     currentNight,
     nightActions,
     addNightAction,
     resolveNightAction,
-    setPlayerStatus,
   } = useGameStore();
   const { startDay } = useGameActions();
   const { setIsPlaying } = useMusicStore();
@@ -90,6 +60,7 @@ export function NightComponent() {
       playerId,
       roleId: player.role.id,
       actionType: player.role.abilities.night?.type || 'none',
+      resolved: false,
     });
     
     if (needsTarget) {
@@ -127,31 +98,32 @@ export function NightComponent() {
   const alivePlayers = players.filter((p) => p.status === 'alive');
 
   return (
-    <div className="min-h-screen bg-mafia-dark" dir="rtl">
-      <div className="bg-gradient-to-r from-purple-900 via-mafia-primary-dark to-indigo-900 rounded-b-lg mb-6 py-3 sm:py-4 shadow-lg">
-        <div className="container mx-auto px-4 flex items-center justify-between">
-          <BackButton to="/dashboard" />
-          <h1 className="text-base sm:text-xl lg:text-2xl font-bold text-white text-center flex-1 px-2">شب {currentNight} - پنل کنترل</h1>
-          <div className="w-16 sm:w-20"></div>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 container mx-auto px-4">
+    <PageLayout
+      title={`${t('pages.night.nightNumber')} ${currentNight} - ${t('pages.night.title')}`}
+      gradient="purple"
+      showBackButton
+      backTo="/dashboard"
+      containerClassName="grid grid-cols-1 lg:grid-cols-3 gap-6"
+    >
         <div className="lg:col-span-2 space-y-6">
-          <Card title="نقش‌های فعال (به ترتیب اولویت)">
+          <Card title={t('pages.night.activeRoles')}>
             <div className="space-y-4">
               {activeRoles.length === 0 ? (
                 <div className="text-center py-8">
-                  <p className="text-mafia-muted mb-4">هیچ نقش فعالی برای این شب وجود ندارد</p>
-                  <button
+                  <p className="text-mafia-muted mb-4">{t('pages.night.noActiveRoles')}</p>
+                  <GradientButton
+                    variant="primary"
+                    size="md"
+                    icon={
+                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                      </svg>
+                    }
                     onClick={handleEndNight}
-                    className="bg-gradient-to-r from-mafia-primary-dark to-mafia-primary hover:from-mafia-primary hover:to-mafia-primary-light text-white py-3 px-6 rounded-xl shadow-lg hover:shadow-xl transition-all border-2 border-mafia-primary/30 hover:border-mafia-primary-light cursor-pointer font-semibold text-base flex items-center justify-center gap-3 mx-auto"
+                    className="mx-auto"
                   >
-                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                    </svg>
-                    <span>پایان شب ← شروع روز</span>
-                  </button>
+                    {t('pages.night.endNight')}
+                  </GradientButton>
                 </div>
               ) : (
                 <div className="space-y-2">
@@ -179,7 +151,7 @@ export function NightComponent() {
                           <div className="min-w-0 flex-1">
                             <p className="font-semibold text-sm sm:text-base truncate">{player.name}</p>
                             <p className="text-xs sm:text-sm text-mafia-muted truncate">
-                              {player.role?.name} - {abilityTypeLabels[player.role?.abilities.night?.type || 'none'] || player.role?.abilities.night?.type}
+                              {player.role?.name} - {t(`abilities.${player.role?.abilities.night?.type || 'none'}`, { defaultValue: player.role?.abilities.night?.type || 'none' })}
                             </p>
                           </div>
                         </div>
@@ -188,11 +160,11 @@ export function NightComponent() {
                             size="sm"
                             onClick={() => handleStartAction(player.id)}
                           >
-                            شروع عمل
+                            {t('pages.night.startAction')}
                           </Button>
                         )}
                         {isCompleted && (
-                          <span className="text-sm text-green-400">✓ انجام شد</span>
+                          <span className="text-sm text-green-400">✓ {t('common.done')}</span>
                         )}
                       </div>
                     </div>
@@ -223,7 +195,7 @@ export function NightComponent() {
                   </div>
                   <div className="flex gap-2 mt-4">
                     <Button variant="secondary" onClick={handleSkip}>
-                      رد کردن
+                      {t('pages.night.skipAction')}
                     </Button>
                   </div>
                 </div>
@@ -231,15 +203,19 @@ export function NightComponent() {
 
               {unresolvedActions.length === 0 && activeRoles.length > 0 && (
                 <div className="mt-6">
-                  <button
+                  <GradientButton
+                    variant="primary"
+                    size="lg"
+                    icon={
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                      </svg>
+                    }
                     onClick={handleEndNight}
-                    className="w-full bg-gradient-to-r from-mafia-primary-dark to-mafia-primary hover:from-mafia-primary hover:to-mafia-primary-light text-white py-5 px-6 rounded-xl shadow-lg hover:shadow-xl transition-all border-2 border-mafia-primary/30 hover:border-mafia-primary-light cursor-pointer font-semibold text-base sm:text-lg flex items-center justify-center gap-3"
+                    className="w-full"
                   >
-                    <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                    </svg>
-                    <span>پایان شب ← شروع روز</span>
-                  </button>
+                    {t('pages.night.endNight')}
+                  </GradientButton>
                 </div>
               )}
             </div>
@@ -250,7 +226,6 @@ export function NightComponent() {
           <MusicPlayer />
           <ActionHistory />
         </div>
-      </div>
-    </div>
+      </PageLayout>
   );
 }

@@ -1,6 +1,5 @@
 import { Player } from '../types/player';
 import { RoleIcon } from './RoleIcon';
-import { Button } from './ui/Button';
 
 interface PlayerCardProps {
   player: Player;

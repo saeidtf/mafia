@@ -15,19 +15,23 @@
     "next": "Next",
     "previous": "Previous",
     "skip": "Skip",
-    "none": "None"
+    "none": "None",
+    "done": "Done",
+    "locale": "en"
   },
   "pages": {
-    "index": {
-      "title": "Player List",
-      "noPlayers": "No players added yet",
-      "addPlayerPlaceholder": "Enter player name...",
-      "selectRoles": "Select Roles",
-      "clearLogs": "Clear Logs",
-      "clearLogsConfirm": "Are you sure you want to clear logs?",
-      "clearLogsDescription": "All logs and game history will be cleared. Players and roles will be preserved.",
-      "clearLogsYes": "Yes, clear"
-    },
+        "index": {
+          "title": "Player List",
+          "noPlayers": "No players added yet",
+          "addPlayerPlaceholder": "Enter player name...",
+          "selectRoles": "Select Roles",
+          "clearLogs": "Clear Logs",
+          "clearLogsConfirm": "Are you sure you want to clear logs?",
+          "clearLogsDescription": "All logs and game history will be cleared. Players and roles will be preserved.",
+          "clearLogsYes": "Yes, clear",
+          "deletePlayerConfirm": "Delete Player",
+          "deletePlayerDescription": "Are you sure you want to delete player \"{{name}}\"? This action cannot be undone."
+        },
     "selectRoles": {
       "title": "Number of Players",
       "playersCount": "players",

@@ -1,24 +1,23 @@
 import { useNavigate } from '@tanstack/react-router';
+import { useTranslation } from 'react-i18next';
 import { useGameStore } from '../store/gameStore';
-import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import { PlayerCard } from '../components/PlayerCard';
-import { BackButton } from '../components/BackButton';
+import { PageLayout } from '../components/layout/PageLayout';
+import { GradientButton } from '../components/ui/GradientButton';
+import { getAlivePlayers, getDeadPlayers } from '../utils/playerUtils';
 
 export function GameOverComponent() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { players, winCondition, logs, resetGame } = useGameStore();
+  
+  const alivePlayers = getAlivePlayers(players);
+  const deadPlayers = getDeadPlayers(players);
 
   const handleNewGame = () => {
     resetGame();
     navigate({ to: '/' });
-  };
-
-  const winConditionLabels = {
-    Mafia: 'مافیا',
-    Town: 'شهروندان',
-    Neutral: 'نقش آزاد',
-    None: 'هیچکدام',
   };
 
   const winConditionColors = {
@@ -28,27 +27,37 @@ export function GameOverComponent() {
     None: 'text-gray-400',
   };
 
-  return (
-    <div className="min-h-screen bg-mafia-dark" dir="rtl">
-      <div className="bg-gradient-to-r from-purple-900 via-mafia-primary-dark to-indigo-900 rounded-b-lg mb-6 py-3 sm:py-4 shadow-lg">
-        <div className="container mx-auto px-4 flex items-center justify-between">
-          <BackButton to="/dashboard" />
-          <h1 className="text-base sm:text-xl lg:text-2xl font-bold text-white text-center flex-1 px-2">پایان بازی</h1>
-          <div className="w-16 sm:w-20"></div>
-        </div>
-      </div>
+  const getWinMessage = () => {
+    switch (winCondition) {
+      case 'Mafia':
+        return t('pages.gameOver.mafiaWins');
+      case 'Town':
+        return t('pages.gameOver.townWins');
+      case 'Neutral':
+        return t('pages.gameOver.neutralWins');
+      default:
+        return t('pages.gameOver.none');
+    }
+  };
 
-      <div className="space-y-6 container mx-auto px-4">
+  return (
+    <PageLayout
+      title={t('pages.gameOver.title')}
+      gradient="purple"
+      showBackButton
+      backTo="/dashboard"
+      containerClassName="space-y-6"
+    >
         <Card>
           <div className="text-center space-y-4">
-            <h1 className="text-4xl font-bold">بازی تمام شد</h1>
+            <h1 className="text-4xl font-bold">{t('pages.gameOver.gameEnded')}</h1>
             <div className={`text-3xl font-semibold ${winConditionColors[winCondition]}`}>
-              {winConditionLabels[winCondition]} برنده شد!
+              {getWinMessage()}
             </div>
           </div>
         </Card>
 
-        <Card title="وضعیت نهایی بازیکنان">
+        <Card title={t('pages.gameOver.finalStatus')}>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {players.map((player) => (
               <PlayerCard key={player.id} player={player} showRole />
@@ -56,31 +65,28 @@ export function GameOverComponent() {
           </div>
         </Card>
 
-        <Card title="خلاصه بازی">
+        <Card title={t('pages.gameOver.summary')}>
           <div className="space-y-2">
             <p className="text-mafia-text">
-              <strong>تعداد کل بازیکنان:</strong> {players.length}
+              <strong>{t('pages.gameOver.totalPlayers')}:</strong> {players.length}
             </p>
             <p className="text-mafia-text">
-              <strong>زنده:</strong>{' '}
-              {players.filter((p) => p.status === 'alive').length}
+              <strong>{t('pages.gameOver.alive')}:</strong> {alivePlayers.length}
             </p>
             <p className="text-mafia-text">
-              <strong>مرده:</strong>{' '}
-              {players.filter((p) => p.status === 'dead').length}
+              <strong>{t('pages.gameOver.dead')}:</strong> {deadPlayers.length}
             </p>
             <p className="text-mafia-text">
-              <strong>تعداد کل رویدادها:</strong> {logs.length}
+              <strong>{t('pages.gameOver.totalEvents')}:</strong> {logs.length}
             </p>
           </div>
         </Card>
 
         <div className="flex justify-center">
-          <Button onClick={handleNewGame} size="lg">
-            شروع بازی جدید
-          </Button>
+          <GradientButton variant="primary" size="lg" onClick={handleNewGame}>
+            {t('pages.gameOver.newGame')}
+          </GradientButton>
         </div>
-      </div>
-    </div>
+      </PageLayout>
   );
 }

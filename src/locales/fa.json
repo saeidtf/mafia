@@ -18,16 +18,18 @@
     "none": "هیچکدام"
   },
   "pages": {
-    "index": {
-      "title": "لیست بازیکن ها",
-      "noPlayers": "هیچ بازیکنی اضافه نشده است",
-      "addPlayerPlaceholder": "نام بازیکن را وارد کنید...",
-      "selectRoles": "انتخاب نقش ها",
-      "clearLogs": "پاک کردن لاگ‌ها",
-      "clearLogsConfirm": "آیا مطمئن هستید که می‌خواهید لاگ‌ها را پاک کنید؟",
-      "clearLogsDescription": "تمام لاگ‌ها و تاریخچه بازی پاک خواهند شد. بازیکنان و نقش‌ها حفظ می‌شوند.",
-      "clearLogsYes": "بله، پاک کن"
-    },
+        "index": {
+          "title": "لیست بازیکن ها",
+          "noPlayers": "هیچ بازیکنی اضافه نشده است",
+          "addPlayerPlaceholder": "نام بازیکن را وارد کنید...",
+          "selectRoles": "انتخاب نقش ها",
+          "clearLogs": "پاک کردن لاگ‌ها",
+          "clearLogsConfirm": "آیا مطمئن هستید که می‌خواهید لاگ‌ها را پاک کنید؟",
+          "clearLogsDescription": "تمام لاگ‌ها و تاریخچه بازی پاک خواهند شد. بازیکنان و نقش‌ها حفظ می‌شوند.",
+          "clearLogsYes": "بله، پاک کن",
+          "deletePlayerConfirm": "حذف بازیکن",
+          "deletePlayerDescription": "آیا مطمئن هستید که می‌خواهید بازیکن «{{name}}» را حذف کنید؟ این عمل قابل بازگشت نیست."
+        },
     "selectRoles": {
       "title": "تعداد بازیکن ها",
       "playersCount": "نفر",
@@ -82,34 +84,48 @@
       "noTargetSelected": "هیچ هدفی انتخاب نشده است"
     },
     "day": {
-      "title": "روز",
+      "title": "فاز رای‌گیری",
       "dayNumber": "روز",
       "votingPhase": "فاز رای‌گیری",
       "alivePlayers": "بازیکنان زنده",
-      "noAlivePlayers": "هیچ بازیکن زنده‌ای وجود ندارد.",
+      "noAlivePlayers": "هیچ بازیکن زنده‌ای وجود ندارد",
       "gameShouldEnd": "بازی باید تمام شود",
       "checkGameStatus": "بررسی وضعیت بازی",
-      "voting": "رای گیری",
+      "voting": "رای‌گیری",
       "votes": "رای",
       "execute": "اعدام",
-      "clearVotes": "پاک کردن همه رای‌ها",
+      "willExecute": "{{name}} اعدام خواهد شد ({{votes}} رای)",
+      "executePlayer": "اعدام {{name}}",
+      "selectTarget": "انتخاب هدف...",
+      "executed": "اعدام شد",
+      "clearAllVotes": "پاک کردن همه رای‌ها",
       "endDay": "پایان روز ← شروع شب"
     },
     "players": {
       "title": "مدیریت بازیکنان",
-      "noPlayers": "هیچ بازیکنی وجود ندارد"
+      "playerList": "لیست بازیکنان",
+      "editRole": "ویرایش نقش",
+      "assignRole": "اختصاص نقش",
+      "noPlayers": "هنوز بازیکنی اضافه نشده است. به صفحه تنظیمات بروید."
     },
     "logs": {
       "title": "تاریخچه و لاگ‌های بازی",
-      "noLogs": "هنوز لاگی ثبت نشده است"
+      "gameEvents": "رویدادهای بازی",
+      "noEvents": "هنوز رویدادی ثبت نشده است",
+      "action": "عمل",
+      "log": "لاگ"
     },
     "gameOver": {
       "title": "پایان بازی",
-      "winner": "برنده",
-      "mafiaWins": "مافیا برنده شد",
-      "townWins": "شهروندان برنده شدند",
-      "neutralWins": "خنثی برنده شد",
-      "newGame": "بازی جدید"
+      "gameEnded": "بازی تمام شد",
+      "won": "برنده شد",
+      "finalStatus": "وضعیت نهایی بازیکنان",
+      "summary": "خلاصه بازی",
+      "totalPlayers": "تعداد کل بازیکنان",
+      "alive": "زنده",
+      "dead": "مرده",
+      "totalEvents": "تعداد کل رویدادها",
+      "newGame": "شروع بازی جدید"
     },
     "settings": {
       "title": "تنظیمات",

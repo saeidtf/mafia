@@ -2,15 +2,18 @@ import { useState } from 'react';
 import { useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { useGameStore } from '../store/gameStore';
-import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
+import { PageLayout } from '../components/layout/PageLayout';
+import { ConfirmationModal } from '../components/ui/ConfirmationModal';
+import { GradientButton } from '../components/ui/GradientButton';
 
 export function IndexComponent() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { players, addPlayer, removePlayer, selectedPlayerIds, togglePlayerSelection, clearLogs } = useGameStore();
   const [playerName, setPlayerName] = useState('');
   const [showClearLogsConfirm, setShowClearLogsConfirm] = useState(false);
+  const [playerToDelete, setPlayerToDelete] = useState<string | null>(null);
 
   const handleAddPlayer = () => {
     if (playerName.trim()) {
@@ -26,27 +29,31 @@ export function IndexComponent() {
     setShowClearLogsConfirm(false);
   };
 
-  return (
-    <div className="min-h-screen bg-mafia-dark dark:bg-mafia-dark light:bg-gray-50" dir={i18n.language === 'fa' ? 'rtl' : 'ltr'}>
-      {/* Header */}
-      <div className="bg-gradient-to-r from-mafia-primary-dark via-mafia-primary to-mafia-primary-light rounded-b-lg mb-6 py-3 sm:py-4 shadow-lg">
-        <div className="container mx-auto px-4 flex items-center justify-between">
-          <div className="w-12"></div>
-          <h1 className="text-xl sm:text-2xl font-bold text-white text-center flex-1 px-4">{t('pages.index.title')}</h1>
-          <button
-            onClick={() => navigate({ to: '/settings' })}
-            className="text-white hover:text-mafia-accent transition-colors"
-            title={t('pages.settings.title')}
-          >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-            </svg>
-          </button>
-        </div>
-      </div>
+  const handleDeletePlayer = (playerId: string) => {
+    setPlayerToDelete(playerId);
+  };
 
-      <div className="container mx-auto px-4 sm:px-6 space-y-6 pb-6">
+  const confirmDeletePlayer = () => {
+    if (playerToDelete) {
+      removePlayer(playerToDelete);
+      setPlayerToDelete(null);
+    }
+  };
+
+  const cancelDeletePlayer = () => {
+    setPlayerToDelete(null);
+  };
+
+  const playerToDeleteName = playerToDelete ? players.find(p => p.id === playerToDelete)?.name : '';
+
+  return (
+    <>
+      <PageLayout
+        title={t('pages.index.title')}
+        gradient="primary"
+        showSettingsButton
+        containerClassName="sm:px-6 space-y-6 pb-6"
+      >
         {/* Player List */}
         <Card className="bg-mafia-darker">
           <div className="space-y-2">
@@ -59,10 +66,13 @@ export function IndexComponent() {
                 >
                   {/* Delete Button */}
                   <button
-                    onClick={() => removePlayer(player.id)}
-                    className="w-8 h-8 rounded-full bg-mafia-danger flex items-center justify-center text-white hover:bg-red-600 transition-colors"
+                    onClick={() => handleDeletePlayer(player.id)}
+                    className="w-8 h-8 rounded-full bg-mafia-danger flex items-center justify-center text-white hover:bg-red-600 transition-colors shadow-md"
+                    title={t('common.delete')}
                   >
-                    ×
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
                   </button>
 
                   {/* Player Name */}
@@ -115,57 +125,59 @@ export function IndexComponent() {
         </Card>
 
         {/* Navigation Button */}
-        <button
-          onClick={() => navigate({ to: '/select-roles' })}
-          disabled={selectedCount === 0}
-          className="w-full bg-gradient-to-r from-mafia-primary-dark to-mafia-primary hover:from-mafia-primary hover:to-mafia-primary-light text-white py-5 text-xl font-bold shadow-lg hover:shadow-xl transition-all rounded-xl border-2 border-mafia-primary/30 hover:border-mafia-primary-light cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-lg"
-        >
-          <div className="flex items-center justify-center gap-3">
+        <GradientButton
+          variant="primary"
+          size="lg"
+          icon={
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
             </svg>
-            <span>{t('pages.index.selectRoles')} ({selectedCount})</span>
-          </div>
-        </button>
+          }
+          onClick={() => navigate({ to: '/select-roles' })}
+          disabled={selectedCount === 0}
+          className="w-full text-xl"
+        >
+          {t('pages.index.selectRoles')} ({selectedCount})
+        </GradientButton>
 
         {/* Clear Logs Button */}
         <div className="mt-4">
-          {!showClearLogsConfirm ? (
-            <button
-              onClick={() => setShowClearLogsConfirm(true)}
-              className="w-full bg-gradient-to-r from-mafia-danger/80 to-red-600 hover:from-mafia-danger hover:to-red-700 text-white py-4 px-6 rounded-xl shadow-lg hover:shadow-xl transition-all border-2 border-red-500/30 hover:border-red-400 cursor-pointer font-semibold text-base sm:text-lg flex items-center justify-center gap-3"
-            >
+          <GradientButton
+            variant="primary"
+            size="lg"
+            icon={
               <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
               </svg>
-              <span>{t('pages.index.clearLogs')}</span>
-            </button>
-          ) : (
-            <div className="bg-mafia-danger/20 border-2 border-mafia-danger rounded-xl p-4 space-y-3">
-              <p className="text-white text-center font-semibold">
-                {t('pages.index.clearLogsConfirm')}
-              </p>
-              <p className="text-mafia-muted text-sm text-center">
-                {t('pages.index.clearLogsDescription')}
-              </p>
-              <div className="flex gap-3">
-                <button
-                  onClick={handleClearLogs}
-                  className="flex-1 bg-gradient-to-r from-mafia-danger to-red-600 hover:from-red-600 hover:to-red-700 text-white py-3 px-4 rounded-lg shadow-md hover:shadow-lg transition-all font-semibold"
-                >
-{t('pages.index.clearLogsYes')}
-                </button>
-                <button
-                  onClick={() => setShowClearLogsConfirm(false)}
-                  className="flex-1 bg-mafia-darker border border-mafia-border hover:bg-mafia-card text-mafia-text py-3 px-4 rounded-lg transition-all font-semibold"
-                >
-{t('common.cancel')}
-                </button>
-              </div>
-            </div>
-          )}
+            }
+            onClick={() => setShowClearLogsConfirm(true)}
+            className="w-full bg-gradient-to-r from-mafia-danger/80 to-red-600 hover:from-mafia-danger hover:to-red-700 border-red-500/30 hover:border-red-400"
+          >
+            {t('pages.index.clearLogs')}
+          </GradientButton>
         </div>
-      </div>
-    </div>
+      </PageLayout>
+
+      <ConfirmationModal
+        isOpen={showClearLogsConfirm}
+        title={t('pages.index.clearLogsConfirm')}
+        message={t('pages.index.clearLogsDescription')}
+        confirmText={t('pages.index.clearLogsYes')}
+        onConfirm={handleClearLogs}
+        onCancel={() => setShowClearLogsConfirm(false)}
+        variant="danger"
+      />
+
+      <ConfirmationModal
+        isOpen={!!playerToDelete}
+        title={t('pages.index.deletePlayerConfirm')}
+        message={t('pages.index.deletePlayerDescription', { name: playerToDeleteName })}
+        confirmText={t('common.delete')}
+        cancelText={t('common.cancel')}
+        onConfirm={confirmDeletePlayer}
+        onCancel={cancelDeletePlayer}
+        variant="danger"
+      />
+    </>
   );
 }

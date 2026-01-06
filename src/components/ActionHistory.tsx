@@ -1,27 +1,11 @@
 import { useTranslation } from 'react-i18next';
 import { useGameStore } from '../store/gameStore';
 import { Card } from './ui/Card';
-import rolesData from '../config/roles.json';
-import { Role } from '../types/role';
+import { getActionMessage } from '../utils/actionMessages';
 
 export function ActionHistory() {
   const { t, i18n } = useTranslation();
   const { actionHistory, logs, players } = useGameStore();
-  const roles = rolesData as Role[];
-
-  // Helper function to get player name by ID
-  const getPlayerName = (playerId: string | undefined): string => {
-    if (!playerId) return t('common.none');
-    const player = players.find((p) => p.id === playerId);
-    return player ? player.name : playerId;
-  };
-
-  // Helper function to get role name by ID
-  const getRoleName = (roleId: string | undefined): string => {
-    if (!roleId) return '';
-    const role = roles.find((r) => r.id === roleId);
-    return role ? t(`roles.${roleId}.name`, { defaultValue: role.name }) : '';
-  };
 
   const allEvents = [
     ...logs.map((log) => ({
@@ -32,37 +16,11 @@ export function ActionHistory() {
       phase: log.phase,
     })),
     ...actionHistory.map((action) => {
-      const actor = players.find((p) => p.id === action.playerId);
-      const actorName = getPlayerName(action.playerId);
-      const targetName = getPlayerName(action.targetId);
-      const roleName = getRoleName(action.roleId);
+      const actorPlayer = players.find((p) => p.id === action.playerId);
+      const targetPlayer = action.targetId ? players.find((p) => p.id === action.targetId) : undefined;
       
-      // Use verb form of the ability
-      const abilityVerb = t(`abilityVerbs.${action.actionType}`, { defaultValue: t(`abilities.${action.actionType}`, { defaultValue: action.actionType }) });
-      
-      // Format message based on whether there's a target
-      let message: string;
-      if (action.targetId) {
-        // Format: "مافیا نگار را کشت" or "Mafia killed Negar"
-        if (i18n.language === 'fa') {
-          // Use role name if available, otherwise use player name
-          const actorDisplayName = roleName ? roleName : actorName;
-          message = `${actorDisplayName} ${targetName} را ${abilityVerb}`;
-        } else {
-          const actorDisplayName = roleName ? roleName : actorName;
-          message = `${actorDisplayName} ${abilityVerb} ${targetName}`;
-        }
-      } else {
-        // Format: "اسنایپر هشدار داد" or "Vigilante alerted"
-        if (i18n.language === 'fa') {
-          const actorDisplayName = roleName ? roleName : actorName;
-          message = `${actorDisplayName} ${abilityVerb}`;
-        } else {
-          const actorDisplayName = roleName ? roleName : actorName;
-          message = `${actorDisplayName} ${abilityVerb}`;
-        }
-      }
-      
+      const message = getActionMessage(action, actorPlayer, targetPlayer, t, i18n.language);
+
       return {
         type: 'action' as const,
         id: action.id,

@@ -1,15 +1,17 @@
 import { useState } from 'react';
 import { useNavigate } from '@tanstack/react-router';
+import { useTranslation } from 'react-i18next';
 import { useGameStore } from '../store/gameStore';
-import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import { RoleIcon } from '../components/RoleIcon';
-import { BackButton } from '../components/BackButton';
+import { PageLayout } from '../components/layout/PageLayout';
+import { GradientButton } from '../components/ui/GradientButton';
 import rolesData from '../config/roles.json';
 import { Role } from '../types/role';
 import { RoleDescriptionModal } from '../components/RoleDescriptionModal';
 
 export function SelectRolesComponent() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { players, selectedPlayerIds, selectedRoleIds, toggleRoleSelection, distributeRoles } = useGameStore();
   const [selectedRoleForDescription, setSelectedRoleForDescription] = useState<Role | null>(null);
@@ -29,23 +31,18 @@ export function SelectRolesComponent() {
   };
 
   return (
-    <div className="min-h-screen bg-mafia-dark" dir="rtl">
-      {/* Header */}
-      <div className="bg-gradient-to-r from-mafia-primary-dark via-mafia-primary to-mafia-primary-light rounded-b-lg mb-6 py-3 sm:py-4 shadow-lg">
-        <div className="container mx-auto px-4 flex items-center justify-between">
-          <BackButton to="/" />
-          <h1 className="text-base sm:text-xl font-bold text-white text-center flex-1 px-2">
-            تعداد بازیکن ها : {selectedPlayers.length} نفر
-          </h1>
-          <div className="w-16 sm:w-20"></div>
-        </div>
-      </div>
-
-      <div className="container mx-auto px-4 space-y-6 pb-32">
+    <>
+      <PageLayout
+        title={`${t('pages.selectRoles.playersCount')} : ${selectedPlayers.length} ${t('pages.selectRoles.playersCount')}`}
+        gradient="primary"
+        showBackButton
+        backTo="/"
+        containerClassName="space-y-6 pb-32"
+      >
         {/* Town Roles */}
         <Card className="bg-mafia-darker">
           <div className="bg-gradient-to-r from-mafia-primary-dark/80 to-mafia-primary/80 rounded-t-lg -m-6 mb-4 p-3 shadow-md">
-            <h2 className="text-lg font-semibold text-white text-center">نقش های شهروند</h2>
+            <h2 className="text-lg font-semibold text-white text-center">{t('pages.selectRoles.townRoles')}</h2>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3">
             {townRoles.map((role) => {
@@ -83,7 +80,7 @@ export function SelectRolesComponent() {
         {/* Mafia Roles */}
         <Card className="bg-mafia-darker">
           <div className="bg-gradient-to-r from-mafia-primary-dark/80 to-mafia-primary/80 rounded-t-lg -m-6 mb-4 p-3 shadow-md">
-            <h2 className="text-lg font-semibold text-white text-center">نقش های مافیا</h2>
+            <h2 className="text-lg font-semibold text-white text-center">{t('pages.selectRoles.mafiaRoles')}</h2>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3">
             {mafiaRoles.map((role) => {
@@ -121,7 +118,7 @@ export function SelectRolesComponent() {
         {/* Neutral Roles */}
         <Card className="bg-mafia-darker">
           <div className="bg-gradient-to-r from-mafia-primary-dark/80 to-mafia-primary/80 rounded-t-lg -m-6 mb-4 p-3 shadow-md">
-            <h2 className="text-lg font-semibold text-white text-center">نقش های آزاد</h2>
+            <h2 className="text-lg font-semibold text-white text-center">{t('pages.selectRoles.neutralRoles')}</h2>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3">
             {neutralRoles.map((role) => {
@@ -160,27 +157,26 @@ export function SelectRolesComponent() {
         <div className="fixed bottom-0 left-0 right-0 bg-mafia-dark border-t border-mafia-border p-4">
           {selectedRoleIds.length < selectedPlayers.length && (
             <p className="text-center text-mafia-muted text-sm mb-2">
-              باید {selectedPlayers.length - selectedRoleIds.length} نقش دیگر انتخاب کنید
+              {t('pages.selectRoles.noRolesSelected')}: {selectedPlayers.length - selectedRoleIds.length}
             </p>
           )}
-          <Button
-            onClick={handleDistributeRoles}
-            disabled={selectedRoleIds.length < selectedPlayers.length}
+          <GradientButton
+            variant="accent"
             size="lg"
-            className="w-full bg-gradient-to-r from-mafia-accent-dark to-mafia-accent hover:from-mafia-accent hover:to-yellow-400 text-white py-5 text-xl font-bold shadow-2xl transition-all border-2 border-mafia-accent/50 hover:border-mafia-accent cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            <div className="flex items-center justify-center gap-3">
+            icon={
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
               </svg>
-              <span>تقسیم نقش ها ({selectedRoleIds.length}/{selectedPlayers.length})</span>
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
-            </div>
-          </Button>
+            }
+            iconPosition="right"
+            onClick={handleDistributeRoles}
+            disabled={selectedRoleIds.length < selectedPlayers.length}
+            className="w-full text-xl"
+          >
+            {t('pages.selectRoles.distributeRoles')} ({selectedRoleIds.length}/{selectedPlayers.length})
+          </GradientButton>
         </div>
-      </div>
+      </PageLayout>
 
       {/* Role Description Modal */}
       {selectedRoleForDescription && (
@@ -189,7 +185,7 @@ export function SelectRolesComponent() {
           onClose={() => setSelectedRoleForDescription(null)}
         />
       )}
-    </div>
+    </>
   );
 }
 

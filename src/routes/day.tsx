@@ -1,16 +1,17 @@
-import { useState } from 'react';
-import { useNavigate } from '@tanstack/react-router';
+import { useTranslation } from 'react-i18next';
 import { useGameStore } from '../store/gameStore';
 import { useGameActions } from '../hooks/useGameActions';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import { PlayerCard } from '../components/PlayerCard';
 import { ActionHistory } from '../components/ActionHistory';
-import { BackButton } from '../components/BackButton';
+import { PageLayout } from '../components/layout/PageLayout';
+import { GradientButton } from '../components/ui/GradientButton';
 import { processDayPhase } from '../utils/gameFlow';
+import { getAlivePlayers } from '../utils/playerUtils';
 
 export function DayComponent() {
-  const navigate = useNavigate();
+  const { t } = useTranslation();
   const {
     players,
     currentDay,
@@ -18,12 +19,11 @@ export function DayComponent() {
     addVote,
     removeVote,
     clearVotes,
-    setPlayerStatus,
     addLog,
   } = useGameStore();
   const { executePlayer, startNight, checkWin } = useGameActions();
 
-  const alivePlayers = players.filter((p) => p.status === 'alive');
+  const alivePlayers = getAlivePlayers(players);
   const { executedPlayer, voteCounts } = processDayPhase(players, votes);
 
   const handleVote = (voterId: string, targetId: string) => {
@@ -58,37 +58,38 @@ export function DayComponent() {
   };
 
   return (
-    <div className="min-h-screen bg-mafia-dark" dir="rtl">
-      <div className="bg-gradient-to-r from-yellow-700 via-mafia-accent-dark to-mafia-accent rounded-b-lg mb-6 py-3 sm:py-4 shadow-lg">
-        <div className="container mx-auto px-4 flex items-center justify-between">
-          <BackButton to="/dashboard" />
-          <h1 className="text-base sm:text-xl lg:text-2xl font-bold text-white text-center flex-1 px-2">روز {currentDay} - فاز رای‌گیری</h1>
-          <div className="w-16 sm:w-20"></div>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 container mx-auto px-4">
+    <PageLayout
+      title={`${t('phases.Day')} ${currentDay} - ${t('pages.day.votingPhase')}`}
+      gradient="accent"
+      showBackButton
+      backTo="/dashboard"
+      containerClassName="grid grid-cols-1 lg:grid-cols-3 gap-6"
+    >
         <div className="lg:col-span-2 space-y-6">
-          <Card title="بازیکنان زنده">
+          <Card title={t('pages.day.alivePlayers')}>
             <div className="space-y-4">
               {alivePlayers.length === 0 ? (
                 <div className="text-center py-8">
-                  <p className="text-mafia-danger text-lg font-semibold mb-4">هیچ بازیکن زنده‌ای وجود ندارد</p>
-                  <p className="text-mafia-muted mb-4">بازی باید تمام شود</p>
-                  <button
+                  <p className="text-mafia-danger text-lg font-semibold mb-4">{t('pages.day.noAlivePlayers')}</p>
+                  <p className="text-mafia-muted mb-4">{t('pages.day.gameShouldEnd')}</p>
+                  <GradientButton
+                    variant="primary"
+                    size="md"
+                    icon={
+                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                      </svg>
+                    }
                     onClick={() => {
                       const winCondition = checkWin();
                       if (!winCondition) {
                         startNight();
                       }
                     }}
-                    className="bg-gradient-to-r from-mafia-primary-dark to-mafia-primary hover:from-mafia-primary hover:to-mafia-primary-light text-white py-3 px-6 rounded-xl shadow-lg hover:shadow-xl transition-all border-2 border-mafia-primary/30 hover:border-mafia-primary-light cursor-pointer font-semibold text-base flex items-center justify-center gap-3 mx-auto"
+                    className="mx-auto"
                   >
-                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                    </svg>
-                    <span>بررسی وضعیت بازی</span>
-                  </button>
+                    {t('pages.day.checkGameStatus')}
+                  </GradientButton>
                 </div>
               ) : (
                 <>
@@ -106,7 +107,7 @@ export function DayComponent() {
                       )}
                       {isExecuted && (
                         <div className="absolute inset-0 bg-mafia-danger/50 rounded-lg flex items-center justify-center">
-                          <span className="text-white font-bold text-lg">اعدام شد</span>
+                          <span className="text-white font-bold text-lg">{t('pages.day.executed')}</span>
                         </div>
                       )}
                     </div>
@@ -115,7 +116,7 @@ export function DayComponent() {
                   </div>
 
                   <div className="mt-6">
-                    <h3 className="font-semibold mb-3">رای‌گیری</h3>
+                    <h3 className="font-semibold mb-3">{t('pages.day.voting')}</h3>
                     <div className="space-y-2">
                       {alivePlayers.map((voter) => {
                     const vote = votes.find((v) => v.voterId === voter.id);
@@ -136,7 +137,7 @@ export function DayComponent() {
                                 variant="ghost"
                                 onClick={() => removeVote(voter.id)}
                               >
-                                حذف
+                                {t('common.remove')}
                               </Button>
                             </>
                           ) : (
@@ -149,7 +150,7 @@ export function DayComponent() {
                               className="px-3 py-1 bg-mafia-card border border-mafia-border rounded text-mafia-text"
                               defaultValue=""
                             >
-                              <option value="">انتخاب هدف...</option>
+                              <option value="">{t('pages.day.selectTarget')}</option>
                               {alivePlayers
                                 .filter((p) => p.id !== voter.id)
                                 .map((target) => (
@@ -171,30 +172,35 @@ export function DayComponent() {
               {executedPlayer && (
                 <div className="mt-6 p-4 bg-mafia-danger/20 border border-mafia-danger rounded shadow-md">
                   <h3 className="font-semibold mb-2">
-                    {executedPlayer.name} اعدام خواهد شد ({voteCounts.get(executedPlayer.id)} رای)
+                    {executedPlayer.name} {t('pages.day.execute')} ({voteCounts.get(executedPlayer.id)} {t('pages.day.votes')})
                   </h3>
                   <Button variant="danger" onClick={handleExecute}>
-                    اعدام {executedPlayer.name}
+                    {t('pages.day.execute')} {executedPlayer.name}
                   </Button>
                 </div>
               )}
 
               <div className="mt-6 flex flex-col sm:flex-row gap-3">
-                <button
+                <Button
+                  variant="secondary"
                   onClick={clearVotes}
-                  className="px-4 py-2 bg-mafia-darker border border-mafia-border rounded-lg text-mafia-text hover:bg-mafia-card-hover transition-colors text-sm sm:text-base"
+                  className="text-sm sm:text-base"
                 >
-                  پاک کردن همه رای‌ها
-                </button>
-                <button
+                  {t('pages.day.clearAllVotes')}
+                </Button>
+                <GradientButton
+                  variant="primary"
+                  size="lg"
+                  icon={
+                    <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                    </svg>
+                  }
                   onClick={handleEndDay}
-                  className="flex-1 bg-gradient-to-r from-mafia-primary-dark to-mafia-primary hover:from-mafia-primary hover:to-mafia-primary-light text-white py-5 px-6 rounded-xl shadow-lg hover:shadow-xl transition-all border-2 border-mafia-primary/30 hover:border-mafia-primary-light cursor-pointer font-semibold text-base sm:text-lg flex items-center justify-center gap-3"
+                  className="flex-1"
                 >
-                  <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                  </svg>
-                  <span>پایان روز ← شروع شب</span>
-                </button>
+                  {t('pages.day.endDay')}
+                </GradientButton>
               </div>
             </div>
           </Card>
@@ -203,7 +209,6 @@ export function DayComponent() {
         <div>
           <ActionHistory />
         </div>
-      </div>
-    </div>
+      </PageLayout>
   );
 }

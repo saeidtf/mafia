@@ -1,16 +1,18 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useGameStore } from '../store/gameStore';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import { PlayerCard } from '../components/PlayerCard';
 import { RoleIcon } from '../components/RoleIcon';
-import { BackButton } from '../components/BackButton';
+import { PageLayout } from '../components/layout/PageLayout';
 import rolesData from '../config/roles.json';
 import { Role } from '../types/role';
 import { Player } from '../types/player';
 
 export function PlayersComponent() {
-  const { players, updatePlayer, setPlayerStatus, assignRole } = useGameStore();
+  const { t } = useTranslation();
+  const { players, setPlayerStatus, assignRole } = useGameStore();
   const [editingPlayer, setEditingPlayer] = useState<string | null>(null);
   const [selectedRole, setSelectedRole] = useState<string | null>(null);
 
@@ -31,26 +33,23 @@ export function PlayersComponent() {
     }
   };
 
-  const statusLabels = {
-    alive: 'زنده',
-    dead: 'مرده',
-    protected: 'محافظت شده',
-    blocked: 'مسدود شده',
-    silenced: 'ساکت شده',
+  const statusLabels: Record<Player['status'], string> = {
+    alive: t('pages.players.statusAlive'),
+    dead: t('pages.players.statusDead'),
+    protected: t('pages.players.statusProtected'),
+    blocked: t('pages.players.statusBlocked'),
+    silenced: t('pages.players.statusSilenced'),
   };
 
   return (
-    <div className="min-h-screen bg-mafia-dark" dir="rtl">
-      <div className="bg-gradient-to-r from-mafia-primary-dark via-mafia-primary to-mafia-primary-light rounded-b-lg mb-6 py-3 sm:py-4 shadow-lg">
-        <div className="container mx-auto px-4 flex items-center justify-between">
-          <BackButton to="/dashboard" />
-          <h1 className="text-base sm:text-xl lg:text-2xl font-bold text-white text-center flex-1 px-2">مدیریت بازیکنان</h1>
-          <div className="w-16 sm:w-20"></div>
-        </div>
-      </div>
-
-      <div className="space-y-6 container mx-auto px-4">
-        <Card title="لیست بازیکنان">
+    <PageLayout
+      title={t('pages.players.title')}
+      gradient="primary"
+      showBackButton
+      backTo="/dashboard"
+      containerClassName="space-y-6"
+    >
+        <Card title={t('pages.players.playerList')}>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {players.map((player) => (
               <div key={player.id} className="space-y-2">
@@ -76,7 +75,7 @@ export function PlayersComponent() {
                       setEditingPlayer(editingPlayer === player.id ? null : player.id)
                     }
                   >
-                    {editingPlayer === player.id ? 'لغو' : 'ویرایش نقش'}
+                    {editingPlayer === player.id ? t('common.cancel') : t('pages.players.editRole')}
                   </Button>
                 </div>
 
@@ -104,7 +103,7 @@ export function PlayersComponent() {
                       disabled={!selectedRole}
                       className="w-full"
                     >
-                      اختصاص نقش
+                      {t('pages.players.assignRole')}
                     </Button>
                   </div>
                 )}
@@ -113,11 +112,10 @@ export function PlayersComponent() {
           </div>
           {players.length === 0 && (
             <p className="text-center text-mafia-muted py-8">
-              هنوز بازیکنی اضافه نشده است. به صفحه تنظیمات بروید.
+              {t('pages.players.noPlayers')}
             </p>
           )}
         </Card>
-      </div>
-    </div>
+      </PageLayout>
   );
 }

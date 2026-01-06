@@ -27,7 +27,7 @@ interface MusicStore {
 
 export const useMusicStore = create<MusicStore>()(
   persist(
-    (set, get) => ({
+    (set) => ({
       currentMusicFile: null,
       musicUrl: null,
       isPlaying: false,

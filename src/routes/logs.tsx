@@ -1,8 +1,10 @@
+import { useTranslation } from 'react-i18next';
 import { useGameStore } from '../store/gameStore';
 import { Card } from '../components/ui/Card';
-import { BackButton } from '../components/BackButton';
+import { PageLayout } from '../components/layout/PageLayout';
 
 export function LogsComponent() {
+  const { t, i18n } = useTranslation();
   const { logs, actionHistory } = useGameStore();
 
   const allEvents = [
@@ -27,27 +29,24 @@ export function LogsComponent() {
   ].sort((a, b) => a.timestamp - b.timestamp);
 
   const phaseLabels = {
-    Night: 'شب',
-    Day: 'روز',
-    Setup: 'تنظیمات',
-    GameOver: 'پایان بازی',
+    Night: t('phases.Night'),
+    Day: t('phases.Day'),
+    Setup: t('phases.Setup'),
+    GameOver: t('phases.GameOver'),
   };
 
   return (
-    <div className="min-h-screen bg-mafia-dark" dir="rtl">
-      <div className="bg-gradient-to-r from-mafia-primary-dark via-mafia-primary to-mafia-primary-light rounded-b-lg mb-6 py-3 sm:py-4 shadow-lg">
-        <div className="container mx-auto px-4 flex items-center justify-between">
-          <BackButton to="/dashboard" />
-          <h1 className="text-base sm:text-xl lg:text-2xl font-bold text-white text-center flex-1 px-2">تاریخچه و لاگ‌های بازی</h1>
-          <div className="w-16 sm:w-20"></div>
-        </div>
-      </div>
-
-      <div className="space-y-6 container mx-auto px-4">
-        <Card title="رویدادهای بازی">
+    <PageLayout
+      title={t('pages.logs.title')}
+      gradient="primary"
+      showBackButton
+      backTo="/dashboard"
+      containerClassName="space-y-6"
+    >
+        <Card title={t('pages.logs.gameEvents')}>
           <div className="space-y-3 max-h-[70vh] overflow-y-auto">
             {allEvents.length === 0 ? (
-              <p className="text-center text-mafia-muted py-8">هنوز رویدادی ثبت نشده است</p>
+              <p className="text-center text-mafia-muted py-8">{t('pages.logs.noEvents')}</p>
             ) : (
               allEvents.map((event) => (
                 <div
@@ -68,11 +67,11 @@ export function LogsComponent() {
                         {phaseLabels[event.phase] || event.phase}
                       </span>
                       <span className="text-xs text-mafia-muted">
-                        {new Date(event.timestamp).toLocaleString('fa-IR')}
+                        {new Date(event.timestamp).toLocaleString(i18n.language === 'fa' ? 'fa-IR' : 'en-US')}
                       </span>
                     </div>
                     <span className="text-xs text-mafia-muted">
-                      {event.type === 'action' ? 'عمل' : 'لاگ'}
+                      {event.type === 'action' ? t('pages.logs.action') : t('pages.logs.log')}
                     </span>
                   </div>
                   <p className="text-mafia-text">{event.message}</p>
@@ -81,7 +80,6 @@ export function LogsComponent() {
             )}
           </div>
         </Card>
-      </div>
-    </div>
+      </PageLayout>
   );
 }

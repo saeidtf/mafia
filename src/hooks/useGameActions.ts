@@ -1,19 +1,16 @@
 import { useGameStore } from '../store/gameStore';
 import { getActiveRolesForNight } from '../utils/roleEngine';
 import { checkWinConditions } from '../utils/winConditions';
-import { processNightPhase, processDayPhase } from '../utils/gameFlow';
+import { processNightPhase } from '../utils/gameFlow';
 import { useNavigate } from '@tanstack/react-router';
 
 export function useGameActions() {
   const navigate = useNavigate();
   const {
     players,
-    phase,
     nightActions,
-    votes,
-    setPhase,
     setPlayerStatus,
-    resolveNightAction,
+    setPhase,
     addLog,
     setWinCondition,
     nextNight,
@@ -85,4 +82,3 @@ export function useGameActions() {
     checkWin,
   };
 }
-

@@ -82,11 +82,8 @@ export function useKeyboardShortcuts() {
 
       // E - Execute player (only on day page when there's an executed player)
       if ((e.key === 'e' || e.key === 'E') && phase === 'Day') {
-        const { processDayPhase } = require('../utils/gameFlow');
-        const { executedPlayer } = processDayPhase(players, votes);
-        if (executedPlayer) {
-          executePlayer(executedPlayer.id);
-        }
+        // Note: executePlayer logic should be handled in the component
+        // This shortcut is disabled as it requires processDayPhase which needs votes
       }
 
       // Backspace or B - Go back

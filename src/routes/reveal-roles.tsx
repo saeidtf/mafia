@@ -1,12 +1,15 @@
 import { useState } from 'react';
 import { useNavigate } from '@tanstack/react-router';
+import { useTranslation } from 'react-i18next';
 import { useGameStore } from '../store/gameStore';
 import { Card } from '../components/ui/Card';
-import { BackButton } from '../components/BackButton';
+import { PageLayout } from '../components/layout/PageLayout';
+import { GradientButton } from '../components/ui/GradientButton';
 import { RoleDescriptionModal } from '../components/RoleDescriptionModal';
 import { Role } from '../types/role';
 
 export function RevealRolesComponent() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { players, revealedRoles, revealRole } = useGameStore();
   const [selectedPlayerForReveal, setSelectedPlayerForReveal] = useState<string | null>(null);
@@ -46,34 +49,29 @@ export function RevealRolesComponent() {
   const allRevealed = players.every((p) => !p.role || revealedRoles.includes(p.id));
 
   return (
-    <div className="min-h-screen bg-mafia-dark" dir="rtl">
-      {/* Header */}
-      <div className="bg-gradient-to-r from-mafia-primary-dark via-mafia-primary to-mafia-primary-light rounded-b-lg mb-6 py-3 sm:py-4 shadow-lg">
-        <div className="container mx-auto px-4 flex items-center justify-between">
-          <BackButton to="/select-roles" />
-          <h1 className="text-base sm:text-xl lg:text-2xl font-bold text-white text-center flex-1 px-2">
-            نمایش نقش‌ها به بازیکنان
-          </h1>
-          <div className="w-16 sm:w-20"></div>
-        </div>
-      </div>
-
-      <div className="container mx-auto px-4 space-y-6 pb-6">
+    <>
+      <PageLayout
+        title={t('pages.revealRoles.title')}
+        gradient="primary"
+        showBackButton
+        backTo="/select-roles"
+        containerClassName="space-y-6 pb-6"
+      >
         <Card className="bg-mafia-darker">
           <div className="space-y-4">
             <div className="text-center mb-6">
               <p className="text-mafia-text text-lg mb-2">
-                روی نام هر بازیکن کلیک کنید تا نقش او را ببیند
+                {t('pages.revealRoles.clickToReveal')}
               </p>
               <p className="text-mafia-muted text-sm">
-                هر نقش فقط یک بار نمایش داده می‌شود
+                {t('pages.revealRoles.oneTimeReveal')}
               </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {players.length === 0 ? (
                 <div className="col-span-full text-center py-8">
-                  <p className="text-mafia-muted">هیچ بازیکنی وجود ندارد</p>
+                  <p className="text-mafia-muted">{t('pages.revealRoles.noPlayers')}</p>
                 </div>
               ) : (
                 players.map((player) => {
@@ -105,11 +103,11 @@ export function RevealRolesComponent() {
                             <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                               <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                             </svg>
-                            <span className="text-sm font-semibold">نمایش داده شد</span>
+                            <span className="text-sm font-semibold">{t('pages.revealRoles.revealed')}</span>
                           </div>
                         )}
                         {!hasRole && (
-                          <p className="text-mafia-muted text-sm">نقش ندارد</p>
+                          <p className="text-mafia-muted text-sm">{t('pages.revealRoles.noRole')}</p>
                         )}
                         {canReveal && (
                           <div className="flex items-center justify-center gap-2 text-mafia-primary">
@@ -117,7 +115,7 @@ export function RevealRolesComponent() {
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                             </svg>
-                            <span className="text-sm font-medium">کلیک کنید</span>
+                            <span className="text-sm font-medium">{t('pages.revealRoles.clickToRevealAction')}</span>
                           </div>
                         )}
                       </div>
@@ -135,24 +133,25 @@ export function RevealRolesComponent() {
                       <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                     </svg>
                     <h3 className="text-xl font-bold text-mafia-success">
-                      همه نقش‌ها نمایش داده شدند
+                      {t('pages.revealRoles.allRolesRevealed')}
                     </h3>
                   </div>
                   <p className="text-mafia-text mb-4">
-                    حالا می‌توانید به صفحه داشبورد بروید و بازی را شروع کنید
+                    {t('pages.revealRoles.goToDashboardPrompt')}
                   </p>
-                  <button
+                  <GradientButton
+                    variant="primary"
+                    size="lg"
                     onClick={() => navigate({ to: '/dashboard' })}
-                    className="bg-gradient-to-r from-mafia-primary-dark to-mafia-primary hover:from-mafia-primary hover:to-mafia-primary-light text-white py-4 px-8 rounded-xl shadow-lg hover:shadow-xl transition-all border-2 border-mafia-primary/30 hover:border-mafia-primary-light cursor-pointer font-semibold text-lg"
                   >
-                    رفتن به داشبورد
-                  </button>
+                    {t('pages.revealRoles.goToDashboardButton')}
+                  </GradientButton>
                 </div>
               </div>
             )}
           </div>
         </Card>
-      </div>
+      </PageLayout>
 
       {/* Role Reveal Modal */}
       {selectedPlayerForReveal && selectedPlayer?.role && (
@@ -161,7 +160,7 @@ export function RevealRolesComponent() {
           onClose={handleCloseModal}
         />
       )}
-    </div>
+    </>
   );
 }
 
