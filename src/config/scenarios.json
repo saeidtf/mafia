@@ -1,0 +1,99 @@
+[
+  {
+    "id": "classic_mafia",
+    "name": "Classic Mafia",
+    "description": "Traditional Mafia vs Town setup",
+    "playerCount": {
+      "min": 7,
+      "max": 15
+    },
+    "roles": [
+      { "roleId": "mafia", "count": 2 },
+      { "roleId": "godfather", "count": 1 },
+      { "roleId": "detective", "count": 1 },
+      { "roleId": "doctor", "count": 1 },
+      { "roleId": "town_innocent", "count": "remaining" }
+    ]
+  },
+  {
+    "id": "complex_setup",
+    "name": "Complex Setup",
+    "description": "Multiple roles including neutrals",
+    "playerCount": {
+      "min": 10,
+      "max": 20
+    },
+    "roles": [
+      { "roleId": "mafia", "count": 3 },
+      { "roleId": "godfather", "count": 1 },
+      { "roleId": "detective", "count": 1 },
+      { "roleId": "doctor", "count": 1 },
+      { "roleId": "vigilante", "count": 1 },
+      { "roleId": "mayor", "count": 1 },
+      { "roleId": "serial_killer", "count": 1 },
+      { "roleId": "jester", "count": 1 },
+      { "roleId": "town_innocent", "count": "remaining" }
+    ]
+  },
+  {
+    "id": "mafia_chaos",
+    "name": "Mafia Chaos",
+    "description": "High chaos with many special roles",
+    "playerCount": {
+      "min": 12,
+      "max": 25
+    },
+    "roles": [
+      { "roleId": "mafia", "count": 4 },
+      { "roleId": "godfather", "count": 1 },
+      { "roleId": "silencer", "count": 1 },
+      { "roleId": "roleblocker", "count": 1 },
+      { "roleId": "detective", "count": 1 },
+      { "roleId": "doctor", "count": 1 },
+      { "roleId": "vigilante", "count": 1 },
+      { "roleId": "mayor", "count": 1 },
+      { "roleId": "bodyguard", "count": 1 },
+      { "roleId": "serial_killer", "count": 1 },
+      { "roleId": "arsonist", "count": 1 },
+      { "roleId": "jester", "count": 1 },
+      { "roleId": "town_innocent", "count": "remaining" }
+    ]
+  },
+  {
+    "id": "small_game",
+    "name": "Small Game",
+    "description": "Quick game for 5-8 players",
+    "playerCount": {
+      "min": 5,
+      "max": 8
+    },
+    "roles": [
+      { "roleId": "mafia", "count": 1 },
+      { "roleId": "detective", "count": 1 },
+      { "roleId": "doctor", "count": 1 },
+      { "roleId": "town_innocent", "count": "remaining" }
+    ]
+  },
+  {
+    "id": "neutral_chaos",
+    "name": "Neutral Chaos",
+    "description": "Many neutral roles competing",
+    "playerCount": {
+      "min": 10,
+      "max": 18
+    },
+    "roles": [
+      { "roleId": "mafia", "count": 2 },
+      { "roleId": "godfather", "count": 1 },
+      { "roleId": "detective", "count": 1 },
+      { "roleId": "doctor", "count": 1 },
+      { "roleId": "serial_killer", "count": 1 },
+      { "roleId": "arsonist", "count": 1 },
+      { "roleId": "jester", "count": 1 },
+      { "roleId": "executioner", "count": 1 },
+      { "roleId": "survivor", "count": 1 },
+      { "roleId": "town_innocent", "count": "remaining" }
+    ]
+  }
+]
+

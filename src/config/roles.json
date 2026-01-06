@@ -1,0 +1,567 @@
+[
+  {
+    "id": "mafia",
+    "name": "مافیا",
+    "category": "Mafia",
+    "description": "عضو اصلی مافیا. هر شب یک نفر را می‌کشد.",
+    "priority": 10,
+    "abilities": {
+      "night": {
+        "type": "kill",
+        "targetRequired": true,
+        "description": "کشتن یک بازیکن هدف"
+      }
+    }
+  },
+  {
+    "id": "godfather",
+    "name": "گادفادر",
+    "category": "Mafia",
+    "description": "رهبر مافیا. به کاراگاه بی‌گناه نشان می‌دهد. در برابر اولین حمله مصون است.",
+    "priority": 9,
+    "abilities": {
+      "night": {
+        "type": "kill",
+        "targetRequired": true,
+        "description": "کشتن یک بازیکن هدف"
+      },
+      "passive": ["detective_immune", "first_attack_immune"]
+    }
+  },
+  {
+    "id": "detective",
+    "name": "کاراگاه",
+    "category": "Town",
+    "description": "هر شب یک بازیکن را بررسی می‌کند تا تیم او را بفهمد.",
+    "priority": 20,
+    "abilities": {
+      "night": {
+        "type": "investigate",
+        "targetRequired": true,
+        "description": "بررسی تیم یک بازیکن"
+      }
+    }
+  },
+  {
+    "id": "doctor",
+    "name": "دکتر",
+    "category": "Town",
+    "description": "هر شب یک بازیکن را از مرگ محافظت می‌کند.",
+    "priority": 30,
+    "abilities": {
+      "night": {
+        "type": "protect",
+        "targetRequired": true,
+        "description": "محافظت از یک بازیکن در برابر مرگ"
+      }
+    }
+  },
+  {
+    "id": "vigilante",
+    "name": "اسنایپر",
+    "category": "Town",
+    "description": "می‌تواند هر شب یک بازیکن را بکشد. استفاده محدود دارد.",
+    "priority": 25,
+    "abilities": {
+      "night": {
+        "type": "kill",
+        "targetRequired": true,
+        "description": "کشتن یک بازیکن هدف"
+      }
+    }
+  },
+  {
+    "id": "mayor",
+    "name": "شهردار",
+    "category": "Town",
+    "description": "رای او به عنوان دو رای محاسبه می‌شود. می‌تواند در روز خود را معرفی کند.",
+    "priority": 0,
+    "abilities": {
+      "day": {
+        "type": "reveal",
+        "targetRequired": false,
+        "description": "معرفی به عنوان شهردار (رای دو برابر می‌شود)"
+      },
+      "passive": ["double_vote"]
+    }
+  },
+  {
+    "id": "judge",
+    "name": "قاضی",
+    "category": "Town",
+    "description": "می‌تواند در فاز روز یک بازیکن را اعدام کند.",
+    "priority": 0,
+    "abilities": {
+      "day": {
+        "type": "execute",
+        "targetRequired": true,
+        "description": "اعدام فوری یک بازیکن"
+      }
+    }
+  },
+  {
+    "id": "jester",
+    "name": "جوکر",
+    "category": "Neutral",
+    "description": "اگر توسط شهروندان اعدام شود برنده می‌شود. بعد از مرگ می‌تواند یک بازیکن را نفرین کند.",
+    "priority": 0,
+    "abilities": {
+      "passive": ["win_on_execution", "haunt_on_death"]
+    }
+  },
+  {
+    "id": "serial_killer",
+    "name": "کیلر",
+    "category": "Neutral",
+    "description": "هر شب یک بازیکن را می‌کشد. در برابر یک حمله مصون است.",
+    "priority": 15,
+    "abilities": {
+      "night": {
+        "type": "kill",
+        "targetRequired": true,
+        "description": "کشتن یک بازیکن هدف"
+      },
+      "passive": ["immune_one_attack"]
+    }
+  },
+  {
+    "id": "cult_leader",
+    "name": "رهبر فرقه",
+    "category": "Neutral",
+    "description": "هر شب یک بازیکن را به فرقه دعوت می‌کند. وقتی همه بازیکنان زنده عضو فرقه شوند برنده می‌شود.",
+    "priority": 18,
+    "abilities": {
+      "night": {
+        "type": "recruit",
+        "targetRequired": true,
+        "description": "دعوت یک بازیکن به فرقه"
+      }
+    }
+  },
+  {
+    "id": "bodyguard",
+    "name": "محافظ",
+    "category": "Town",
+    "description": "هر شب یک بازیکن را محافظت می‌کند. اگر هدف مورد حمله قرار گیرد می‌میرد.",
+    "priority": 28,
+    "abilities": {
+      "night": {
+        "type": "protect",
+        "targetRequired": true,
+        "description": "محافظت از یک بازیکن (اگر هدف مورد حمله قرار گیرد می‌میرد)"
+      }
+    }
+  },
+  {
+    "id": "silencer",
+    "name": "سایلنسر",
+    "category": "Mafia",
+    "description": "هر شب یک بازیکن را ساکت می‌کند و از صحبت کردن بازمی‌دارد.",
+    "priority": 12,
+    "abilities": {
+      "night": {
+        "type": "silence",
+        "targetRequired": true,
+        "description": "ساکت کردن یک بازیکن"
+      }
+    }
+  },
+  {
+    "id": "roleblocker",
+    "name": "مسدودکننده",
+    "category": "Mafia",
+    "description": "هر شب قدرت شب یک بازیکن را مسدود می‌کند.",
+    "priority": 11,
+    "abilities": {
+      "night": {
+        "type": "block",
+        "targetRequired": true,
+        "description": "مسدود کردن قدرت شب یک بازیکن"
+      }
+    }
+  },
+  {
+    "id": "bomb",
+    "name": "بمبر",
+    "category": "Town",
+    "description": "وقتی کشته شود، مهاجم و بازیکنان نزدیک را می‌کشد.",
+    "priority": 0,
+    "abilities": {
+      "passive": ["explode_on_death"]
+    }
+  },
+  {
+    "id": "hunter",
+    "name": "شکارچی",
+    "category": "Town",
+    "description": "وقتی کشته شود، یک بازیکن به انتخاب خود را شلیک می‌کند.",
+    "priority": 0,
+    "abilities": {
+      "passive": ["shoot_on_death"]
+    }
+  },
+  {
+    "id": "arsonist",
+    "name": "آتش‌زن",
+    "category": "Neutral",
+    "description": "هر شب بازیکنان را آغشته به بنزین می‌کند. می‌تواند همه بازیکنان آغشته شده را آتش بزند و بکشد.",
+    "priority": 16,
+    "abilities": {
+      "night": {
+        "type": "douse",
+        "targetRequired": true,
+        "description": "آغشته کردن یک بازیکن به بنزین (می‌تواند بعداً آتش بزند)"
+      }
+    }
+  },
+  {
+    "id": "sheriff",
+    "name": "کلانتر",
+    "category": "Town",
+    "description": "هر شب یک بازیکن را بررسی می‌کند. نتایج متفاوتی نسبت به کاراگاه می‌گیرد.",
+    "priority": 21,
+    "abilities": {
+      "night": {
+        "type": "investigate",
+        "targetRequired": true,
+        "description": "بررسی یک بازیکن"
+      }
+    }
+  },
+  {
+    "id": "lookout",
+    "name": "نگهبان",
+    "category": "Town",
+    "description": "هر شب یک بازیکن را زیر نظر می‌گیرد تا ببیند چه کسانی به او سر می‌زنند.",
+    "priority": 22,
+    "abilities": {
+      "night": {
+        "type": "watch",
+        "targetRequired": true,
+        "description": "زیر نظر گرفتن یک بازیکن برای دیدن بازدیدکنندگان"
+      }
+    }
+  },
+  {
+    "id": "tracker",
+    "name": "ردیاب",
+    "category": "Town",
+    "description": "هر شب یک بازیکن را ردیابی می‌کند تا ببیند به چه کسی سر می‌زند.",
+    "priority": 23,
+    "abilities": {
+      "night": {
+        "type": "track",
+        "targetRequired": true,
+        "description": "ردیابی یک بازیکن برای دیدن مقصد او"
+      }
+    }
+  },
+  {
+    "id": "spy",
+    "name": "جاسوس",
+    "category": "Town",
+    "description": "چت مافیا را می‌بیند و می‌داند اعضای مافیا چه کسانی هستند.",
+    "priority": 0,
+    "abilities": {
+      "passive": ["see_mafia_chat", "know_mafia_members"]
+    }
+  },
+  {
+    "id": "medium",
+    "name": "روحانی",
+    "category": "Town",
+    "description": "می‌تواند یک بار در بازی با بازیکنان مرده صحبت کند.",
+    "priority": 0,
+    "abilities": {
+      "day": {
+        "type": "seance",
+        "targetRequired": false,
+        "description": "صحبت با بازیکنان مرده"
+      }
+    }
+  },
+  {
+    "id": "retributionist",
+    "name": "انتقام‌جو",
+    "category": "Town",
+    "description": "می‌تواند یک بار در بازی یک عضو شهروند مرده را زنده کند.",
+    "priority": 0,
+    "abilities": {
+      "day": {
+        "type": "revive",
+        "targetRequired": true,
+        "description": "زنده کردن یک عضو شهروند مرده"
+      }
+    }
+  },
+  {
+    "id": "escort",
+    "name": "اسکورت",
+    "category": "Town",
+    "description": "هر شب یک بازیکن را مسدود می‌کند.",
+    "priority": 24,
+    "abilities": {
+      "night": {
+        "type": "block",
+        "targetRequired": true,
+        "description": "مسدود کردن یک بازیکن"
+      }
+    }
+  },
+  {
+    "id": "transporter",
+    "name": "حمل‌کننده",
+    "category": "Town",
+    "description": "هر شب دو بازیکن را جابجا می‌کند و اعمال را منحرف می‌کند.",
+    "priority": 19,
+    "abilities": {
+      "night": {
+        "type": "transport",
+        "targetRequired": true,
+        "description": "جابجایی دو بازیکن (منحرف کردن اعمال)"
+      }
+    }
+  },
+  {
+    "id": "veteran",
+    "name": "کهنه‌سرباز",
+    "category": "Town",
+    "description": "می‌تواند در شب هشدار بدهد و همه بازدیدکنندگان را بکشد. استفاده محدود دارد.",
+    "priority": 26,
+    "abilities": {
+      "night": {
+        "type": "alert",
+        "targetRequired": false,
+        "description": "هشدار دادن (بازدیدکنندگان را می‌کشد)"
+      }
+    }
+  },
+  {
+    "id": "vampire",
+    "name": "مصاص",
+    "category": "Neutral",
+    "description": "هر شب یک بازیکن را گاز می‌گیرد. بازیکنان گاز گرفته شده به مصاص تبدیل می‌شوند.",
+    "priority": 17,
+    "abilities": {
+      "night": {
+        "type": "bite",
+        "targetRequired": true,
+        "description": "گاز گرفتن یک بازیکن (تبدیل به مصاص)"
+      }
+    }
+  },
+  {
+    "id": "werewolf",
+    "name": "گرگ‌نما",
+    "category": "Neutral",
+    "description": "یک شب در میان یک بازیکن را می‌کشد. در شب‌های ماه کامل همه بازدیدکنندگان را می‌کشد.",
+    "priority": 14,
+    "abilities": {
+      "night": {
+        "type": "kill",
+        "targetRequired": true,
+        "description": "کشتن یک بازیکن هدف"
+      },
+      "passive": ["full_moon_kill"]
+    }
+  },
+  {
+    "id": "executioner",
+    "name": "جلاد",
+    "category": "Neutral",
+    "description": "اگر هدفش توسط شهروندان اعدام شود برنده می‌شود. اگر هدف به روش دیگری بمیرد به جوکر تبدیل می‌شود.",
+    "priority": 0,
+    "abilities": {
+      "passive": ["win_on_target_execution", "become_jester"]
+    }
+  },
+  {
+    "id": "survivor",
+    "name": "بازمانده",
+    "category": "Neutral",
+    "description": "جلیقه‌های محافظتی دارد تا از حملات محافظت شود. با زنده ماندن برنده می‌شود.",
+    "priority": 0,
+    "abilities": {
+      "night": {
+        "type": "vest",
+        "targetRequired": false,
+        "description": "استفاده از جلیقه برای محافظت"
+      },
+      "passive": ["win_on_survival"]
+    }
+  },
+  {
+    "id": "amnesiac",
+    "name": "فراموشکار",
+    "category": "Neutral",
+    "description": "نقش خود را نمی‌داند. می‌تواند نقش یک بازیکن مرده را به یاد بیاورد.",
+    "priority": 0,
+    "abilities": {
+      "day": {
+        "type": "remember",
+        "targetRequired": true,
+        "description": "به یاد آوردن نقش یک بازیکن مرده"
+      }
+    }
+  },
+  {
+    "id": "guardian_angel",
+    "name": "فرشته نگهبان",
+    "category": "Neutral",
+    "description": "یک بازیکن هدف را محافظت می‌کند. اگر هدف زنده بماند برنده می‌شود.",
+    "priority": 29,
+    "abilities": {
+      "night": {
+        "type": "protect",
+        "targetRequired": true,
+        "description": "محافظت از بازیکن هدف"
+      },
+      "passive": ["win_on_target_survival"]
+    }
+  },
+  {
+    "id": "plaguebearer",
+    "name": "ناقل طاعون",
+    "category": "Neutral",
+    "description": "هر شب یک بازیکن را آلوده می‌کند. وقتی همه آلوده شوند به طاعون تبدیل می‌شود.",
+    "priority": 13,
+    "abilities": {
+      "night": {
+        "type": "infect",
+        "targetRequired": true,
+        "description": "آلوده کردن یک بازیکن"
+      },
+      "passive": ["become_pestilence"]
+    }
+  },
+  {
+    "id": "janitor",
+    "name": "نظافتچی",
+    "category": "Mafia",
+    "description": "هر شب یک بازیکن را تمیز می‌کند و نقش و وصیت او را پنهان می‌کند.",
+    "priority": 8,
+    "abilities": {
+      "night": {
+        "type": "clean",
+        "targetRequired": true,
+        "description": "تمیز کردن یک بازیکن مرده (پنهان کردن نقش)"
+      }
+    }
+  },
+  {
+    "id": "forger",
+    "name": "جاعل",
+    "category": "Mafia",
+    "description": "هر شب وصیت یک بازیکن را جعل می‌کند.",
+    "priority": 7,
+    "abilities": {
+      "night": {
+        "type": "forge",
+        "targetRequired": true,
+        "description": "جعل وصیت یک بازیکن"
+      }
+    }
+  },
+  {
+    "id": "consigliere",
+    "name": "مشاور",
+    "category": "Mafia",
+    "description": "هر شب یک بازیکن را بررسی می‌کند تا نقش دقیق او را بفهمد.",
+    "priority": 6,
+    "abilities": {
+      "night": {
+        "type": "investigate",
+        "targetRequired": true,
+        "description": "بررسی نقش دقیق"
+      }
+    }
+  },
+  {
+    "id": "consort",
+    "name": "فاحشه",
+    "category": "Mafia",
+    "description": "هر شب یک بازیکن را مسدود می‌کند.",
+    "priority": 5,
+    "abilities": {
+      "night": {
+        "type": "block",
+        "targetRequired": true,
+        "description": "مسدود کردن یک بازیکن"
+      }
+    }
+  },
+  {
+    "id": "framer",
+    "name": "تهمت‌زن",
+    "category": "Mafia",
+    "description": "هر شب یک بازیکن را متهم می‌کند و او را به عنوان مافیا به بازرسان نشان می‌دهد.",
+    "priority": 4,
+    "abilities": {
+      "night": {
+        "type": "frame",
+        "targetRequired": true,
+        "description": "تهمت زدن به یک بازیکن (به عنوان مافیا نشان داده می‌شود)"
+      }
+    }
+  },
+  {
+    "id": "disguiser",
+    "name": "مبدل",
+    "category": "Mafia",
+    "description": "هر شب به شکل یک بازیکن مرده درمی‌آید.",
+    "priority": 3,
+    "abilities": {
+      "night": {
+        "type": "disguise",
+        "targetRequired": true,
+        "description": "مبدل شدن به یک بازیکن مرده"
+      }
+    }
+  },
+  {
+    "id": "blackmailer",
+    "name": "اخاذ",
+    "category": "Mafia",
+    "description": "هر شب یک بازیکن را اخاذی می‌کند و او را ساکت می‌کند.",
+    "priority": 2,
+    "abilities": {
+      "night": {
+        "type": "blackmail",
+        "targetRequired": true,
+        "description": "اخاذی از یک بازیکن (ساکت کردن)"
+      }
+    }
+  },
+  {
+    "id": "hypnotist",
+    "name": "افسونگر",
+    "category": "Mafia",
+    "description": "هر شب یک بازیکن را هیپنوتیزم می‌کند و نتایج بررسی نادرست می‌دهد.",
+    "priority": 1,
+    "abilities": {
+      "night": {
+        "type": "hypnotize",
+        "targetRequired": true,
+        "description": "هیپنوتیزم کردن یک بازیکن (نتایج نادرست)"
+      }
+    }
+  },
+  {
+    "id": "village_idiot",
+    "name": "دهاتی",
+    "category": "Town",
+    "description": "نمی‌تواند با رای اعدام شود. اگر رای نیاورد می‌میرد.",
+    "priority": 0,
+    "abilities": {
+      "passive": ["immune_to_execution", "die_if_not_voted"]
+    }
+  },
+  {
+    "id": "town_innocent",
+    "name": "شهروند",
+    "category": "Town",
+    "description": "عضو اصلی شهروندان بدون قدرت خاص.",
+    "priority": 0,
+    "abilities": {}
+  }
+]
