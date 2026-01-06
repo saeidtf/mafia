@@ -19,7 +19,7 @@ interface GameStore
     LogSlice,
     GameSlice {}
 
-const initialState: GameState & { selectedPlayerIds: string[]; selectedRoleIds: string[]; revealedRoles: string[] } = {
+const initialState: GameState & { selectedPlayerIds: string[]; selectedRoles: Record<string, { count: number; vigilanteBullets?: number; doctorProtections?: number }>; revealedRoles: string[] } = {
   phase: 'Setup',
   players: [],
   nightActions: [],
@@ -31,7 +31,7 @@ const initialState: GameState & { selectedPlayerIds: string[]; selectedRoleIds: 
   logs: [],
   selectedScenario: undefined,
   selectedPlayerIds: [],
-  selectedRoleIds: [],
+  selectedRoles: {},
   revealedRoles: [],
 };
 

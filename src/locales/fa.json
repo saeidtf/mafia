@@ -14,8 +14,9 @@
     "select": "انتخاب",
     "next": "بعدی",
     "previous": "قبلی",
-    "skip": "رد کردن",
-    "none": "هیچکدام"
+        "skip": "رد کردن",
+        "none": "هیچکدام",
+        "info": "اطلاعات"
   },
   "pages": {
         "index": {
@@ -30,15 +31,17 @@
           "deletePlayerConfirm": "حذف بازیکن",
           "deletePlayerDescription": "آیا مطمئن هستید که می‌خواهید بازیکن «{{name}}» را حذف کنید؟ این عمل قابل بازگشت نیست."
         },
-    "selectRoles": {
-      "title": "تعداد بازیکن ها",
-      "playersCount": "نفر",
-      "townRoles": "نقش های شهروند",
-      "mafiaRoles": "نقش های مافیا",
-      "neutralRoles": "نقش های خنثی",
-      "distributeRoles": "تقسیم نقش ها",
-      "noRolesSelected": "هیچ نقشی انتخاب نشده است"
-    },
+        "selectRoles": {
+          "title": "تعداد بازیکن ها",
+          "playersCount": "نفر",
+          "townRoles": "نقش های شهروند",
+          "mafiaRoles": "نقش های مافیا",
+          "neutralRoles": "نقش های خنثی",
+          "distributeRoles": "تقسیم نقش ها",
+          "noRolesSelected": "نقش‌های انتخاب نشده",
+          "vigilanteBullets": "تعداد تیر",
+          "doctorProtections": "تعداد محافظت"
+        },
     "revealRoles": {
       "title": "نمایش نقش‌ها به بازیکنان",
       "instruction": "روی نام هر بازیکن کلیک کنید تا نقش او را ببیند",

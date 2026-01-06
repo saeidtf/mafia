@@ -3,9 +3,9 @@ import { useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { useGameStore } from '../store/gameStore';
 import { Card } from '../components/ui/Card';
-import { RoleIcon } from '../components/RoleIcon';
 import { PageLayout } from '../components/layout/PageLayout';
 import { GradientButton } from '../components/ui/GradientButton';
+import { RoleSelector } from '../components/RoleSelector';
 import rolesData from '../config/roles.json';
 import { Role } from '../types/role';
 import { RoleDescriptionModal } from '../components/RoleDescriptionModal';
@@ -13,7 +13,7 @@ import { RoleDescriptionModal } from '../components/RoleDescriptionModal';
 export function SelectRolesComponent() {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { players, selectedPlayerIds, selectedRoleIds, toggleRoleSelection, distributeRoles } = useGameStore();
+  const { players, selectedPlayerIds, selectedRoles, setRoleCount, setRoleConfig, distributeRoles } = useGameStore();
   const [selectedRoleForDescription, setSelectedRoleForDescription] = useState<Role | null>(null);
 
   const roles = rolesData as Role[];
@@ -23,8 +23,14 @@ export function SelectRolesComponent() {
   const mafiaRoles = roles.filter((r) => r.category === 'Mafia');
   const neutralRoles = roles.filter((r) => r.category === 'Neutral');
 
+  // Calculate total selected roles count
+  const totalSelectedRoles = Object.values(selectedRoles || {}).reduce(
+    (sum, selection) => sum + (selection.count || 0),
+    0
+  );
+
   const handleDistributeRoles = () => {
-    if (selectedRoleIds.length >= selectedPlayers.length) {
+    if (totalSelectedRoles >= selectedPlayers.length) {
       distributeRoles();
       navigate({ to: '/reveal-roles' });
     }
@@ -33,7 +39,7 @@ export function SelectRolesComponent() {
   return (
     <>
       <PageLayout
-        title={`${t('pages.selectRoles.playersCount')} : ${selectedPlayers.length} ${t('pages.selectRoles.playersCount')}`}
+        title={`${t('pages.selectRoles.title')} : ${selectedPlayers.length} ${t('pages.selectRoles.playersCount')}`}
         gradient="primary"
         showBackButton
         backTo="/"
@@ -46,32 +52,16 @@ export function SelectRolesComponent() {
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3">
             {townRoles.map((role) => {
-              const isSelected = selectedRoleIds.includes(role.id);
+              const selection = selectedRoles?.[role.id];
               return (
-                <div
+                <RoleSelector
                   key={role.id}
-                  onClick={() => {
-                    toggleRoleSelection(role.id);
-                    setSelectedRoleForDescription(role);
-                  }}
-                  className={`p-3 rounded-lg border cursor-pointer transition-all ${
-                    isSelected
-                      ? 'bg-mafia-accent/20 border-mafia-accent shadow-md'
-                      : 'bg-mafia-card border-mafia-border hover:border-mafia-primary hover:bg-mafia-card-hover'
-                  }`}
-                >
-                  <div className="flex items-center justify-between mb-2">
-                    <RoleIcon role={role} size="sm" />
-                    {isSelected && (
-                      <div className="w-5 h-5 bg-mafia-accent rounded border-2 border-mafia-accent flex items-center justify-center shadow-sm">
-                        <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
-                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                        </svg>
-                      </div>
-                    )}
-                  </div>
-                  <p className="text-xs text-center text-mafia-text">{role.name}</p>
-                </div>
+                  role={role}
+                  selection={selection}
+                  onCountChange={(count) => setRoleCount(role.id, count)}
+                  onConfigChange={(config) => setRoleConfig(role.id, config)}
+                  onDescriptionClick={() => setSelectedRoleForDescription(role)}
+                />
               );
             })}
           </div>
@@ -84,32 +74,16 @@ export function SelectRolesComponent() {
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3">
             {mafiaRoles.map((role) => {
-              const isSelected = selectedRoleIds.includes(role.id);
+              const selection = selectedRoles?.[role.id];
               return (
-                <div
+                <RoleSelector
                   key={role.id}
-                  onClick={() => {
-                    toggleRoleSelection(role.id);
-                    setSelectedRoleForDescription(role);
-                  }}
-                  className={`p-3 rounded-lg border cursor-pointer transition-all ${
-                    isSelected
-                      ? 'bg-mafia-accent/20 border-mafia-accent shadow-md'
-                      : 'bg-mafia-card border-mafia-border hover:border-mafia-primary hover:bg-mafia-card-hover'
-                  }`}
-                >
-                  <div className="flex items-center justify-between mb-2">
-                    <RoleIcon role={role} size="sm" />
-                    {isSelected && (
-                      <div className="w-5 h-5 bg-mafia-accent rounded border-2 border-mafia-accent flex items-center justify-center shadow-sm">
-                        <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
-                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                        </svg>
-                      </div>
-                    )}
-                  </div>
-                  <p className="text-xs text-center text-mafia-text">{role.name}</p>
-                </div>
+                  role={role}
+                  selection={selection}
+                  onCountChange={(count) => setRoleCount(role.id, count)}
+                  onConfigChange={(config) => setRoleConfig(role.id, config)}
+                  onDescriptionClick={() => setSelectedRoleForDescription(role)}
+                />
               );
             })}
           </div>
@@ -122,32 +96,16 @@ export function SelectRolesComponent() {
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3">
             {neutralRoles.map((role) => {
-              const isSelected = selectedRoleIds.includes(role.id);
+              const selection = selectedRoles?.[role.id];
               return (
-                <div
+                <RoleSelector
                   key={role.id}
-                  onClick={() => {
-                    toggleRoleSelection(role.id);
-                    setSelectedRoleForDescription(role);
-                  }}
-                  className={`p-3 rounded-lg border cursor-pointer transition-all ${
-                    isSelected
-                      ? 'bg-mafia-accent/20 border-mafia-accent shadow-md'
-                      : 'bg-mafia-card border-mafia-border hover:border-mafia-primary hover:bg-mafia-card-hover'
-                  }`}
-                >
-                  <div className="flex items-center justify-between mb-2">
-                    <RoleIcon role={role} size="sm" />
-                    {isSelected && (
-                      <div className="w-5 h-5 bg-mafia-accent rounded border-2 border-mafia-accent flex items-center justify-center shadow-sm">
-                        <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
-                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                        </svg>
-                      </div>
-                    )}
-                  </div>
-                  <p className="text-xs text-center text-mafia-text">{role.name}</p>
-                </div>
+                  role={role}
+                  selection={selection}
+                  onCountChange={(count) => setRoleCount(role.id, count)}
+                  onConfigChange={(config) => setRoleConfig(role.id, config)}
+                  onDescriptionClick={() => setSelectedRoleForDescription(role)}
+                />
               );
             })}
           </div>
@@ -155,9 +113,9 @@ export function SelectRolesComponent() {
 
         {/* Distribute Button */}
         <div className="fixed bottom-0 left-0 right-0 bg-mafia-dark border-t border-mafia-border p-4">
-          {selectedRoleIds.length < selectedPlayers.length && (
+          {totalSelectedRoles < selectedPlayers.length && (
             <p className="text-center text-mafia-muted text-sm mb-2">
-              {t('pages.selectRoles.noRolesSelected')}: {selectedPlayers.length - selectedRoleIds.length}
+              {t('pages.selectRoles.noRolesSelected')}: {selectedPlayers.length - totalSelectedRoles}
             </p>
           )}
           <GradientButton
@@ -170,10 +128,10 @@ export function SelectRolesComponent() {
             }
             iconPosition="right"
             onClick={handleDistributeRoles}
-            disabled={selectedRoleIds.length < selectedPlayers.length}
+            disabled={totalSelectedRoles < selectedPlayers.length}
             className="w-full text-xl"
           >
-            {t('pages.selectRoles.distributeRoles')} ({selectedRoleIds.length}/{selectedPlayers.length})
+            {t('pages.selectRoles.distributeRoles')} ({totalSelectedRoles}/{selectedPlayers.length})
           </GradientButton>
         </div>
       </PageLayout>
@@ -188,4 +146,3 @@ export function SelectRolesComponent() {
     </>
   );
 }
-

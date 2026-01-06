@@ -14,10 +14,11 @@
     "select": "Select",
     "next": "Next",
     "previous": "Previous",
-    "skip": "Skip",
-    "none": "None",
-    "done": "Done",
-    "locale": "en"
+        "skip": "Skip",
+        "none": "None",
+        "done": "Done",
+        "locale": "en",
+        "info": "Info"
   },
   "pages": {
         "index": {
@@ -32,15 +33,17 @@
           "deletePlayerConfirm": "Delete Player",
           "deletePlayerDescription": "Are you sure you want to delete player \"{{name}}\"? This action cannot be undone."
         },
-    "selectRoles": {
-      "title": "Number of Players",
-      "playersCount": "players",
-      "townRoles": "Town Roles",
-      "mafiaRoles": "Mafia Roles",
-      "neutralRoles": "Neutral Roles",
-      "distributeRoles": "Distribute Roles",
-      "noRolesSelected": "No roles selected"
-    },
+        "selectRoles": {
+          "title": "Number of Players",
+          "playersCount": "players",
+          "townRoles": "Town Roles",
+          "mafiaRoles": "Mafia Roles",
+          "neutralRoles": "Neutral Roles",
+          "distributeRoles": "Distribute Roles",
+          "noRolesSelected": "Roles not selected",
+          "vigilanteBullets": "Bullet Count",
+          "doctorProtections": "Protection Count"
+        },
     "revealRoles": {
       "title": "Reveal Roles to Players",
       "instruction": "Click on each player's name to see their role",

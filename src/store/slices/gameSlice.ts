@@ -1,6 +1,7 @@
 import { WinCondition, NightAction } from '../../types/game';
 import { Role } from '../../types/role';
 import { Player } from '../../types/player';
+import { RoleSelection } from './selectionSlice';
 import rolesData from '../../config/roles.json';
 
 export interface GameSlice {
@@ -26,7 +27,7 @@ const initialState = {
   logs: [],
   selectedScenario: undefined,
   selectedPlayerIds: [] as string[],
-  selectedRoleIds: [] as string[],
+  selectedRoles: {} as Record<string, RoleSelection>,
   revealedRoles: [] as string[],
 };
 
@@ -53,19 +54,45 @@ export const createGameSlice = (
   },
 
   distributeRoles: () => {
-    const { players, selectedRoleIds, selectedPlayerIds } = get();
+    const { players, selectedRoles, selectedPlayerIds } = get();
     const roles = rolesData as Role[];
-    const selectedRoles = roles.filter((r) => selectedRoleIds.includes(r.id));
     const selectedPlayers = players.filter((p: Player) => selectedPlayerIds.includes(p.id));
     
+    // Create array of roles with their counts
+    const rolesToDistribute: Array<{ role: Role; config: { vigilanteBullets?: number; doctorProtections?: number } }> = [];
+    Object.entries(selectedRoles || {}).forEach(([roleId, selection]) => {
+      const role = roles.find((r) => r.id === roleId);
+      const roleSelection = selection as RoleSelection;
+      if (role && roleSelection.count > 0) {
+        for (let i = 0; i < roleSelection.count; i++) {
+          rolesToDistribute.push({
+            role,
+            config: {
+              vigilanteBullets: roleSelection.vigilanteBullets,
+              doctorProtections: roleSelection.doctorProtections,
+            },
+          });
+        }
+      }
+    });
+    
     // Shuffle roles and players
-    const shuffledRoles = [...selectedRoles].sort(() => Math.random() - 0.5);
+    const shuffledRoles = [...rolesToDistribute].sort(() => Math.random() - 0.5);
     const shuffledPlayers = [...selectedPlayers].sort(() => Math.random() - 0.5);
     
-    // Assign roles to selected players only
+    // Assign roles to selected players
     shuffledPlayers.forEach((player: Player, index: number) => {
       if (index < shuffledRoles.length) {
-        get().assignRole(player.id, shuffledRoles[index]);
+        const { role, config } = shuffledRoles[index];
+        get().assignRole(player.id, role);
+        
+        // Set special role resources
+        if (role.id === 'vigilante' && config.vigilanteBullets !== undefined) {
+          get().updatePlayer(player.id, { vigilanteBullets: config.vigilanteBullets });
+        }
+        if (role.id === 'doctor' && config.doctorProtections !== undefined) {
+          get().updatePlayer(player.id, { doctorProtections: config.doctorProtections });
+        }
       }
     });
     
@@ -90,9 +117,8 @@ export const createGameSlice = (
     set(() => ({
       ...initialState,
       selectedPlayerIds: [],
-      selectedRoleIds: [],
+      selectedRoles: {},
       revealedRoles: [],
     }));
   },
 });
-
