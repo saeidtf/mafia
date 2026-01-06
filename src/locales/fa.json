@@ -45,13 +45,19 @@
     "revealRoles": {
       "title": "نمایش نقش‌ها به بازیکنان",
       "instruction": "روی نام هر بازیکن کلیک کنید تا نقش او را ببیند",
+      "clickToReveal": "کلیک کنید تا نقش را ببینید",
+      "longPressToReveal": "لانگ کلیک کنید تا نقش را ببینید",
+      "oneTimeReveal": "هر نقش فقط یک بار نمایش داده می‌شود",
       "oneTimeOnly": "هر نقش فقط یک بار نمایش داده می‌شود",
       "noPlayers": "هیچ بازیکنی وجود ندارد",
       "revealed": "نمایش داده شد",
       "noRole": "نقش ندارد",
-      "clickToReveal": "کلیک کنید",
+      "clickToRevealAction": "کلیک کنید تا نقش را ببینید",
+      "longPressToRevealAction": "لانگ کلیک کنید",
       "allRevealed": "همه نقش‌ها نمایش داده شدند",
+      "allRolesRevealed": "همه نقش‌ها نمایش داده شدند",
       "goToDashboard": "حالا می‌توانید به صفحه داشبورد بروید و بازی را شروع کنید",
+      "goToDashboardPrompt": "حالا می‌توانید به صفحه داشبورد بروید و بازی را شروع کنید",
       "goToDashboardButton": "رفتن به داشبورد"
     },
     "dashboard": {

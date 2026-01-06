@@ -47,13 +47,19 @@
     "revealRoles": {
       "title": "Reveal Roles to Players",
       "instruction": "Click on each player's name to see their role",
+      "clickToReveal": "Click to reveal role",
+      "longPressToReveal": "Long press to reveal role",
+      "oneTimeReveal": "Each role will only be shown once",
       "oneTimeOnly": "Each role will only be shown once",
       "noPlayers": "No players exist",
       "revealed": "Revealed",
       "noRole": "No role",
-      "clickToReveal": "Click",
+      "clickToRevealAction": "Click to reveal role",
+      "longPressToRevealAction": "Long press",
       "allRevealed": "All roles have been revealed",
+      "allRolesRevealed": "All roles have been revealed",
       "goToDashboard": "You can now go to the dashboard and start the game",
+      "goToDashboardPrompt": "You can now go to the dashboard and start the game",
       "goToDashboardButton": "Go to Dashboard"
     },
     "dashboard": {
