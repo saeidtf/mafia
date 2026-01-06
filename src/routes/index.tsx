@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { useNavigate } from '@tanstack/react-router';
+import { useTranslation } from 'react-i18next';
 import { useGameStore } from '../store/gameStore';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 
 export function IndexComponent() {
+  const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const { players, addPlayer, removePlayer, selectedPlayerIds, togglePlayerSelection, clearLogs } = useGameStore();
   const [playerName, setPlayerName] = useState('');
@@ -25,10 +27,23 @@ export function IndexComponent() {
   };
 
   return (
-    <div className="min-h-screen bg-mafia-dark" dir="rtl">
+    <div className="min-h-screen bg-mafia-dark dark:bg-mafia-dark light:bg-gray-50" dir={i18n.language === 'fa' ? 'rtl' : 'ltr'}>
       {/* Header */}
       <div className="bg-gradient-to-r from-mafia-primary-dark via-mafia-primary to-mafia-primary-light rounded-b-lg mb-6 py-3 sm:py-4 shadow-lg">
-        <h1 className="text-xl sm:text-2xl font-bold text-white text-center px-4">لیست بازیکن ها</h1>
+        <div className="container mx-auto px-4 flex items-center justify-between">
+          <div className="w-12"></div>
+          <h1 className="text-xl sm:text-2xl font-bold text-white text-center flex-1 px-4">{t('pages.index.title')}</h1>
+          <button
+            onClick={() => navigate({ to: '/settings' })}
+            className="text-white hover:text-mafia-accent transition-colors"
+            title={t('pages.settings.title')}
+          >
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </button>
+        </div>
       </div>
 
       <div className="container mx-auto px-4 sm:px-6 space-y-6 pb-6">
@@ -52,7 +67,7 @@ export function IndexComponent() {
 
                   {/* Player Name */}
                   <div className="flex-1">
-                    <p className="text-white font-medium">{player.name}</p>
+                    <p className="text-mafia-text font-medium">{player.name}</p>
                   </div>
 
                   {/* Checkbox */}
@@ -74,7 +89,7 @@ export function IndexComponent() {
               );
             })}
             {players.length === 0 && (
-              <p className="text-center text-mafia-muted py-8">هیچ بازیکنی اضافه نشده است</p>
+              <p className="text-center text-mafia-muted py-8">{t('pages.index.noPlayers')}</p>
             )}
           </div>
         </Card>
@@ -87,7 +102,7 @@ export function IndexComponent() {
               value={playerName}
               onChange={(e) => setPlayerName(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && handleAddPlayer()}
-              placeholder="نام بازیکن را وارد کنید..."
+              placeholder={t('pages.index.addPlayerPlaceholder')}
               className="flex-1 px-4 py-3 bg-mafia-dark border border-mafia-border rounded-lg text-mafia-text placeholder-mafia-muted focus:outline-none focus:ring-2 focus:ring-mafia-primary"
             />
             <button
@@ -109,7 +124,7 @@ export function IndexComponent() {
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
             </svg>
-            <span>انتخاب نقش ها ({selectedCount})</span>
+            <span>{t('pages.index.selectRoles')} ({selectedCount})</span>
           </div>
         </button>
 
@@ -123,28 +138,28 @@ export function IndexComponent() {
               <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
               </svg>
-              <span>پاک کردن لاگ‌ها</span>
+              <span>{t('pages.index.clearLogs')}</span>
             </button>
           ) : (
             <div className="bg-mafia-danger/20 border-2 border-mafia-danger rounded-xl p-4 space-y-3">
               <p className="text-white text-center font-semibold">
-                آیا مطمئن هستید که می‌خواهید لاگ‌ها را پاک کنید؟
+                {t('pages.index.clearLogsConfirm')}
               </p>
               <p className="text-mafia-muted text-sm text-center">
-                تمام لاگ‌ها و تاریخچه بازی پاک خواهند شد. بازیکنان و نقش‌ها حفظ می‌شوند.
+                {t('pages.index.clearLogsDescription')}
               </p>
               <div className="flex gap-3">
                 <button
                   onClick={handleClearLogs}
                   className="flex-1 bg-gradient-to-r from-mafia-danger to-red-600 hover:from-red-600 hover:to-red-700 text-white py-3 px-4 rounded-lg shadow-md hover:shadow-lg transition-all font-semibold"
                 >
-                  بله، پاک کن
+{t('pages.index.clearLogsYes')}
                 </button>
                 <button
                   onClick={() => setShowClearLogsConfirm(false)}
                   className="flex-1 bg-mafia-darker border border-mafia-border hover:bg-mafia-card text-mafia-text py-3 px-4 rounded-lg transition-all font-semibold"
                 >
-                  لغو
+{t('common.cancel')}
                 </button>
               </div>
             </div>

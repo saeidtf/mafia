@@ -9,6 +9,7 @@ export default {
     extend: {
       colors: {
         mafia: {
+          // Dark theme colors
           dark: '#0f0f1e',
           darker: '#080812',
           card: '#1a1a2e',

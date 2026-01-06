@@ -1,0 +1,451 @@
+{
+  "common": {
+    "back": "بازگشت",
+    "close": "بستن",
+    "cancel": "لغو",
+    "confirm": "تایید",
+    "yes": "بله",
+    "no": "خیر",
+    "save": "ذخیره",
+    "delete": "حذف",
+    "edit": "ویرایش",
+    "add": "افزودن",
+    "remove": "حذف",
+    "select": "انتخاب",
+    "next": "بعدی",
+    "previous": "قبلی",
+    "skip": "رد کردن",
+    "none": "هیچکدام"
+  },
+  "pages": {
+    "index": {
+      "title": "لیست بازیکن ها",
+      "noPlayers": "هیچ بازیکنی اضافه نشده است",
+      "addPlayerPlaceholder": "نام بازیکن را وارد کنید...",
+      "selectRoles": "انتخاب نقش ها",
+      "clearLogs": "پاک کردن لاگ‌ها",
+      "clearLogsConfirm": "آیا مطمئن هستید که می‌خواهید لاگ‌ها را پاک کنید؟",
+      "clearLogsDescription": "تمام لاگ‌ها و تاریخچه بازی پاک خواهند شد. بازیکنان و نقش‌ها حفظ می‌شوند.",
+      "clearLogsYes": "بله، پاک کن"
+    },
+    "selectRoles": {
+      "title": "تعداد بازیکن ها",
+      "playersCount": "نفر",
+      "townRoles": "نقش های شهروند",
+      "mafiaRoles": "نقش های مافیا",
+      "neutralRoles": "نقش های خنثی",
+      "distributeRoles": "تقسیم نقش ها",
+      "noRolesSelected": "هیچ نقشی انتخاب نشده است"
+    },
+    "revealRoles": {
+      "title": "نمایش نقش‌ها به بازیکنان",
+      "instruction": "روی نام هر بازیکن کلیک کنید تا نقش او را ببیند",
+      "oneTimeOnly": "هر نقش فقط یک بار نمایش داده می‌شود",
+      "noPlayers": "هیچ بازیکنی وجود ندارد",
+      "revealed": "نمایش داده شد",
+      "noRole": "نقش ندارد",
+      "clickToReveal": "کلیک کنید",
+      "allRevealed": "همه نقش‌ها نمایش داده شدند",
+      "goToDashboard": "حالا می‌توانید به صفحه داشبورد بروید و بازی را شروع کنید",
+      "goToDashboardButton": "رفتن به داشبورد"
+    },
+    "dashboard": {
+      "title": "داشبورد",
+      "alive": "زنده",
+      "playerName": "نام بازیکن",
+      "role": "نقش",
+      "statistics": "آمار",
+      "alivePlayers": "بازیکنان زنده",
+      "deadPlayers": "بازیکنان مرده",
+      "townCount": "شهروند",
+      "mafiaCount": "مافیا",
+      "neutralCount": "خنثی",
+      "actions": "اعمال",
+      "startNight": "شروع شب",
+      "startDay": "شروع روز",
+      "managePlayers": "مدیریت بازیکنان",
+      "viewLogs": "مشاهده لاگ‌ها",
+      "backConfirmation": {
+        "title": "تایید بازگشت",
+        "message": "آیا مطمئن هستید که می‌خواهید از داشبورد خارج شوید؟"
+      }
+    },
+    "night": {
+      "title": "شب",
+      "nightNumber": "شب",
+      "activeRoles": "نقش‌های فعال (به ترتیب اولویت)",
+      "noActiveRoles": "هیچ نقش فعالی برای این شب وجود ندارد.",
+      "startAction": "شروع عمل",
+      "selectTarget": "انتخاب هدف",
+      "skipAction": "رد کردن",
+      "endNight": "پایان شب ← شروع روز",
+      "noTargetSelected": "هیچ هدفی انتخاب نشده است"
+    },
+    "day": {
+      "title": "روز",
+      "dayNumber": "روز",
+      "votingPhase": "فاز رای‌گیری",
+      "alivePlayers": "بازیکنان زنده",
+      "noAlivePlayers": "هیچ بازیکن زنده‌ای وجود ندارد.",
+      "gameShouldEnd": "بازی باید تمام شود",
+      "checkGameStatus": "بررسی وضعیت بازی",
+      "voting": "رای گیری",
+      "votes": "رای",
+      "execute": "اعدام",
+      "clearVotes": "پاک کردن همه رای‌ها",
+      "endDay": "پایان روز ← شروع شب"
+    },
+    "players": {
+      "title": "مدیریت بازیکنان",
+      "noPlayers": "هیچ بازیکنی وجود ندارد"
+    },
+    "logs": {
+      "title": "تاریخچه و لاگ‌های بازی",
+      "noLogs": "هنوز لاگی ثبت نشده است"
+    },
+    "gameOver": {
+      "title": "پایان بازی",
+      "winner": "برنده",
+      "mafiaWins": "مافیا برنده شد",
+      "townWins": "شهروندان برنده شدند",
+      "neutralWins": "خنثی برنده شد",
+      "newGame": "بازی جدید"
+    },
+    "settings": {
+      "title": "تنظیمات",
+      "language": "زبان",
+      "theme": "تم",
+      "light": "روشن",
+      "dark": "تاریک",
+      "persian": "فارسی",
+      "english": "انگلیسی"
+    }
+  },
+  "components": {
+    "actionHistory": {
+      "title": "تاریخچه اعمال",
+      "noActions": "هنوز عملی انجام نشده است",
+      "on": "روی",
+      "performed": "انجام داد",
+      "by": "توسط",
+      "target": "هدف"
+    },
+    "keyboardShortcuts": {
+      "title": "میانبرهای صفحه کلید",
+      "button": "میانبرها",
+      "shortcuts": {
+        "N": "عمل بعدی/شب بعدی/روز بعدی",
+        "D": "روز بعدی (از صفحه شب)",
+        "S": "رد کردن عمل فعلی",
+        "Space": "پخش/توقف موسیقی (صفحه شب)",
+        "C": "پاک کردن همه رای‌ها (صفحه روز)",
+        "E": "اعدام بازیکن (صفحه روز)",
+        "B": "بازگشت به صفحه قبلی",
+        "Backspace": "بازگشت به صفحه قبلی",
+        "?": "نمایش/مخفی کردن این راهنما",
+        "Esc": "بستن مودال‌ها",
+        "Ctrl+S": "ذخیره وضعیت بازی (خودکار)"
+      }
+    },
+    "musicPlayer": {
+      "title": "موسیقی شب",
+      "playing": "در حال پخش",
+      "paused": "متوقف شده",
+      "selectMusic": "انتخاب آهنگ",
+      "addMusic": "افزودن آهنگ",
+      "savedMusics": "آهنگ‌های ذخیره شده",
+      "play": "پخش",
+      "pause": "توقف",
+      "stop": "توقف",
+      "volume": "صدا",
+      "selectAudioFile": "یک فایل صوتی انتخاب کنید تا در طول شب پخش شود",
+      "selectFromList": "یک آهنگ از لیست بالا انتخاب کنید",
+      "invalidFile": "لطفاً یک فایل صوتی انتخاب کنید"
+    },
+    "roleDescriptionModal": {
+      "nightPower": "قدرت شب",
+      "dayPower": "قدرت روز",
+      "passivePower": "قدرت منفعل",
+      "understood": "متوجه شدم"
+    }
+  },
+  "phases": {
+    "Night": "شب",
+    "Day": "روز",
+    "Setup": "تنظیمات",
+    "GameOver": "پایان بازی"
+  },
+  "abilities": {
+    "kill": "کشتن",
+    "protect": "محافظت",
+    "investigate": "بررسی",
+    "block": "مسدود کردن",
+    "silence": "ساکت کردن",
+    "recruit": "دعوت",
+    "douse": "آغشته کردن",
+    "watch": "زیر نظر گرفتن",
+    "track": "ردیابی",
+    "transport": "جابجایی",
+    "alert": "هشدار",
+    "bite": "گاز گرفتن",
+    "clean": "تمیز کردن",
+    "forge": "جعل",
+    "frame": "تهمت",
+    "disguise": "مبدل شدن",
+    "blackmail": "اخاذی",
+    "hypnotize": "هیپنوتیزم",
+    "reveal": "معرفی",
+    "execute": "اعدام",
+    "seance": "صحبت با مرده",
+    "revive": "زنده کردن",
+    "remember": "به یاد آوردن",
+    "vest": "استفاده از جلیقه",
+    "infect": "آلوده کردن"
+  },
+  "abilityVerbs": {
+    "kill": "کشت",
+    "protect": "نجات داد",
+    "investigate": "بررسی کرد",
+    "block": "مسدود کرد",
+    "silence": "ساکت کرد",
+    "recruit": "دعوت کرد",
+    "douse": "آغشته کرد",
+    "watch": "زیر نظر گرفت",
+    "track": "ردیابی کرد",
+    "transport": "جابجا کرد",
+    "alert": "هشدار داد",
+    "bite": "گاز گرفت",
+    "clean": "تمیز کرد",
+    "forge": "جعل کرد",
+    "frame": "متهم کرد",
+    "disguise": "مبدل شد",
+    "blackmail": "اخاذی کرد",
+    "hypnotize": "هیپنوتیزم کرد",
+    "reveal": "معرفی کرد",
+    "execute": "اعدام کرد",
+    "seance": "صحبت کرد",
+    "revive": "زنده کرد",
+    "remember": "به یاد آورد",
+    "vest": "از جلیقه استفاده کرد",
+    "infect": "آلوده کرد"
+  },
+  "passiveAbilities": {
+    "detective_immune": "مصون در برابر کاراگاه",
+    "first_attack_immune": "مصون در برابر اولین حمله",
+    "double_vote": "رای دو برابر",
+    "win_on_execution": "برنده شدن با اعدام",
+    "haunt_on_death": "نفرین بعد از مرگ",
+    "immune_one_attack": "مصون در برابر یک حمله",
+    "explode_on_death": "انفجار هنگام مرگ",
+    "shoot_on_death": "شلیک هنگام مرگ",
+    "full_moon_kill": "کشتن در شب ماه کامل",
+    "win_on_target_execution": "برنده شدن با اعدام هدف",
+    "become_jester": "تبدیل به جوکر",
+    "win_on_survival": "برنده شدن با زنده ماندن",
+    "win_on_target_survival": "برنده شدن با زنده ماندن هدف",
+    "become_pestilence": "تبدیل به طاعون",
+    "see_mafia_chat": "دیدن چت مافیا",
+    "know_mafia_members": "شناسایی اعضای مافیا",
+    "immune_to_execution": "مصون در برابر اعدام",
+    "die_if_not_voted": "مرگ در صورت عدم رای"
+  },
+  "gameLogs": {
+    "playerAdded": "بازیکن {{name}} اضافه شد",
+    "playerRemoved": "بازیکن {{name}} حذف شد",
+    "phaseChanged": "فاز به {{phase}} تغییر کرد",
+    "nightStarted": "شب {{number}} شروع شد",
+    "dayStarted": "روز {{number}} شروع شد",
+    "voteCast": "{{voter}} به {{target}} رای داد",
+    "playerKilled": "{{target}} توسط {{actor}} کشته شد",
+    "playerProtected": "{{target}} توسط {{actor}} محافظت شد",
+    "playerInvestigated": "{{target}} توسط {{actor}} بررسی شد",
+    "playerBlocked": "{{target}} توسط {{actor}} مسدود شد",
+    "playerSilenced": "{{target}} توسط {{actor}} ساکت شد",
+    "playerRecruited": "{{target}} توسط {{actor}} به فرقه دعوت شد",
+    "playerDoused": "{{target}} توسط {{actor}} آغشته به بنزین شد",
+    "playerWatched": "{{actor}} {{target}} را زیر نظر گرفت",
+    "playerTracked": "{{actor}} {{target}} را ردیابی کرد",
+    "playersTransported": "{{actor}} بازیکنان را جابجا کرد",
+    "alertGiven": "{{actor}} هشدار داد",
+    "playerBitten": "{{target}} توسط {{actor}} گاز گرفته شد",
+    "playerCleaned": "{{target}} توسط {{actor}} تمیز شد",
+    "willForged": "وصیت {{target}} توسط {{actor}} جعل شد",
+    "playerFramed": "{{target}} توسط {{actor}} متهم شد",
+    "playerDisguised": "{{actor}} به شکل {{target}} درآمد",
+    "playerBlackmailed": "{{target}} توسط {{actor}} اخاذی شد",
+    "playerHypnotized": "{{target}} توسط {{actor}} هیپنوتیزم شد",
+    "vestUsed": "{{actor}} از جلیقه خود استفاده کرد",
+    "playerInfected": "{{target}} توسط {{actor}} آلوده شد"
+  },
+  "roles": {
+    "mafia": {
+      "name": "مافیا",
+      "description": "عضو اصلی مافیا. هر شب یک نفر را می‌کشد."
+    },
+    "godfather": {
+      "name": "گادفادر",
+      "description": "رهبر مافیا. به کاراگاه بی‌گناه نشان می‌دهد. در برابر اولین حمله مصون است."
+    },
+    "detective": {
+      "name": "کاراگاه",
+      "description": "هر شب یک بازیکن را بررسی می‌کند تا تیم او را بفهمد."
+    },
+    "doctor": {
+      "name": "دکتر",
+      "description": "هر شب یک بازیکن را از مرگ محافظت می‌کند."
+    },
+    "vigilante": {
+      "name": "اسنایپر",
+      "description": "می‌تواند هر شب یک بازیکن را بکشد. استفاده محدود دارد."
+    },
+    "mayor": {
+      "name": "شهردار",
+      "description": "رای او به عنوان دو رای محاسبه می‌شود. می‌تواند در روز خود را معرفی کند."
+    },
+    "judge": {
+      "name": "قاضی",
+      "description": "می‌تواند در فاز روز یک بازیکن را اعدام کند."
+    },
+    "jester": {
+      "name": "جوکر",
+      "description": "اگر توسط شهروندان اعدام شود برنده می‌شود. بعد از مرگ می‌تواند یک بازیکن را نفرین کند."
+    },
+    "serial_killer": {
+      "name": "کیلر",
+      "description": "هر شب یک بازیکن را می‌کشد. در برابر یک حمله مصون است."
+    },
+    "cult_leader": {
+      "name": "رهبر فرقه",
+      "description": "هر شب یک بازیکن را به فرقه دعوت می‌کند. وقتی همه بازیکنان زنده عضو فرقه شوند برنده می‌شود."
+    },
+    "bodyguard": {
+      "name": "محافظ",
+      "description": "هر شب یک بازیکن را محافظت می‌کند. اگر هدف مورد حمله قرار گیرد می‌میرد."
+    },
+    "silencer": {
+      "name": "سایلنسر",
+      "description": "هر شب یک بازیکن را ساکت می‌کند و از صحبت کردن بازمی‌دارد."
+    },
+    "roleblocker": {
+      "name": "مسدودکننده",
+      "description": "هر شب قدرت شب یک بازیکن را مسدود می‌کند."
+    },
+    "bomb": {
+      "name": "بمبر",
+      "description": "وقتی کشته شود، مهاجم و بازیکنان نزدیک را می‌کشد."
+    },
+    "hunter": {
+      "name": "شکارچی",
+      "description": "وقتی کشته شود، یک بازیکن به انتخاب خود را شلیک می‌کند."
+    },
+    "arsonist": {
+      "name": "آتش‌زن",
+      "description": "هر شب بازیکنان را آغشته به بنزین می‌کند. می‌تواند همه بازیکنان آغشته شده را آتش بزند و بکشد."
+    },
+    "sheriff": {
+      "name": "کلانتر",
+      "description": "هر شب یک بازیکن را بررسی می‌کند. نتایج متفاوتی نسبت به کاراگاه می‌گیرد."
+    },
+    "lookout": {
+      "name": "نگهبان",
+      "description": "هر شب یک بازیکن را زیر نظر می‌گیرد تا ببیند چه کسانی به او سر می‌زنند."
+    },
+    "tracker": {
+      "name": "ردیاب",
+      "description": "هر شب یک بازیکن را ردیابی می‌کند تا ببیند به چه کسی سر می‌زند."
+    },
+    "spy": {
+      "name": "جاسوس",
+      "description": "چت مافیا را می‌بیند و می‌داند اعضای مافیا چه کسانی هستند."
+    },
+    "medium": {
+      "name": "روحانی",
+      "description": "می‌تواند یک بار در بازی با بازیکنان مرده صحبت کند."
+    },
+    "retributionist": {
+      "name": "انتقام‌جو",
+      "description": "می‌تواند یک بار در بازی یک عضو شهروند مرده را زنده کند."
+    },
+    "escort": {
+      "name": "اسکورت",
+      "description": "هر شب یک بازیکن را مسدود می‌کند."
+    },
+    "transporter": {
+      "name": "حمل‌کننده",
+      "description": "هر شب دو بازیکن را جابجا می‌کند و اعمال را منحرف می‌کند."
+    },
+    "veteran": {
+      "name": "کهنه‌سرباز",
+      "description": "می‌تواند در شب هشدار بدهد و همه بازدیدکنندگان را بکشد. استفاده محدود دارد."
+    },
+    "vampire": {
+      "name": "مصاص",
+      "description": "هر شب یک بازیکن را گاز می‌گیرد. بازیکنان گاز گرفته شده به مصاص تبدیل می‌شوند."
+    },
+    "werewolf": {
+      "name": "گرگ‌نما",
+      "description": "یک شب در میان یک بازیکن را می‌کشد. در شب‌های ماه کامل همه بازدیدکنندگان را می‌کشد."
+    },
+    "executioner": {
+      "name": "جلاد",
+      "description": "اگر هدفش توسط شهروندان اعدام شود برنده می‌شود. اگر هدف به روش دیگری بمیرد به جوکر تبدیل می‌شود."
+    },
+    "survivor": {
+      "name": "بازمانده",
+      "description": "جلیقه‌های محافظتی دارد تا از حملات محافظت شود. با زنده ماندن برنده می‌شود."
+    },
+    "amnesiac": {
+      "name": "فراموشکار",
+      "description": "نقش خود را نمی‌داند. می‌تواند نقش یک بازیکن مرده را به یاد بیاورد."
+    },
+    "guardian_angel": {
+      "name": "فرشته نگهبان",
+      "description": "یک بازیکن هدف را محافظت می‌کند. اگر هدف زنده بماند برنده می‌شود."
+    },
+    "plaguebearer": {
+      "name": "ناقل طاعون",
+      "description": "هر شب یک بازیکن را آلوده می‌کند. وقتی همه آلوده شوند به طاعون تبدیل می‌شود."
+    },
+    "janitor": {
+      "name": "نظافتچی",
+      "description": "هر شب یک بازیکن را تمیز می‌کند و نقش و وصیت او را پنهان می‌کند."
+    },
+    "forger": {
+      "name": "جاعل",
+      "description": "هر شب وصیت یک بازیکن را جعل می‌کند."
+    },
+    "consigliere": {
+      "name": "مشاور",
+      "description": "هر شب یک بازیکن را بررسی می‌کند تا نقش دقیق او را بفهمد."
+    },
+    "consort": {
+      "name": "فاحشه",
+      "description": "هر شب یک بازیکن را مسدود می‌کند."
+    },
+    "framer": {
+      "name": "تهمت‌زن",
+      "description": "هر شب یک بازیکن را متهم می‌کند و او را به عنوان مافیا به بازرسان نشان می‌دهد."
+    },
+    "disguiser": {
+      "name": "مبدل",
+      "description": "هر شب به شکل یک بازیکن مرده درمی‌آید."
+    },
+    "blackmailer": {
+      "name": "اخاذ",
+      "description": "هر شب یک بازیکن را اخاذی می‌کند و او را ساکت می‌کند."
+    },
+    "hypnotist": {
+      "name": "افسونگر",
+      "description": "هر شب یک بازیکن را هیپنوتیزم می‌کند و نتایج بررسی نادرست می‌دهد."
+    },
+    "village_idiot": {
+      "name": "دهاتی",
+      "description": "نمی‌تواند با رای اعدام شود. اگر رای نیاورد می‌میرد."
+    },
+    "town_innocent": {
+      "name": "شهروند",
+      "description": "عضو اصلی شهروندان بدون قدرت خاص."
+    }
+  }
+}
+

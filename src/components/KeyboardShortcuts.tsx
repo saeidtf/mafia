@@ -1,22 +1,24 @@
+import { useTranslation } from 'react-i18next';
 import { Card } from './ui/Card';
 import { Button } from './ui/Button';
 import { useUIStore } from '../store/uiStore';
 
-const shortcuts = [
-  { key: 'N', description: 'عمل بعدی/شب بعدی/روز بعدی' },
-  { key: 'D', description: 'روز بعدی (از صفحه شب)' },
-  { key: 'S', description: 'رد کردن عمل فعلی' },
-  { key: 'Space', description: 'پخش/توقف موسیقی (صفحه شب)' },
-  { key: 'C', description: 'پاک کردن همه رای‌ها (صفحه روز)' },
-  { key: 'E', description: 'اعدام بازیکن (صفحه روز)' },
-  { key: 'B / Backspace', description: 'بازگشت به صفحه قبلی' },
-  { key: '?', description: 'نمایش/مخفی کردن این راهنما' },
-  { key: 'Esc', description: 'بستن مودال‌ها' },
-  { key: 'Ctrl+S', description: 'ذخیره وضعیت بازی (خودکار)' },
-];
-
 export function KeyboardShortcuts() {
+  const { t, i18n } = useTranslation();
   const { showKeyboardShortcuts, setShowKeyboardShortcuts } = useUIStore();
+
+  const shortcuts = [
+    { key: 'N', description: t('components.keyboardShortcuts.shortcuts.N') },
+    { key: 'D', description: t('components.keyboardShortcuts.shortcuts.D') },
+    { key: 'S', description: t('components.keyboardShortcuts.shortcuts.S') },
+    { key: 'Space', description: t('components.keyboardShortcuts.shortcuts.Space') },
+    { key: 'C', description: t('components.keyboardShortcuts.shortcuts.C') },
+    { key: 'E', description: t('components.keyboardShortcuts.shortcuts.E') },
+    { key: 'B / Backspace', description: t('components.keyboardShortcuts.shortcuts.B') },
+    { key: '?', description: t('components.keyboardShortcuts.shortcuts.?') },
+    { key: 'Esc', description: t('components.keyboardShortcuts.shortcuts.Esc') },
+    { key: 'Ctrl+S', description: t('components.keyboardShortcuts.shortcuts.Ctrl+S') },
+  ];
 
   if (!showKeyboardShortcuts) {
     return (
@@ -25,18 +27,18 @@ export function KeyboardShortcuts() {
         size="sm"
         onClick={() => setShowKeyboardShortcuts(true)}
         className="fixed bottom-4 left-4"
-        dir="rtl"
+        dir={i18n.language === 'fa' ? 'rtl' : 'ltr'}
       >
-        ⌨️ میانبرها
+        ⌨️ {t('components.keyboardShortcuts.button')}
       </Button>
     );
   }
 
   return (
     <Card
-      title="میانبرهای صفحه کلید"
+      title={t('components.keyboardShortcuts.title')}
       className="fixed bottom-4 left-4 w-80 z-50"
-      dir="rtl"
+      dir={i18n.language === 'fa' ? 'rtl' : 'ltr'}
     >
       <div className="space-y-2">
         {shortcuts.map((shortcut) => (
@@ -57,7 +59,7 @@ export function KeyboardShortcuts() {
         onClick={() => setShowKeyboardShortcuts(false)}
         className="mt-4 w-full"
       >
-        بستن
+{t('common.close')}
       </Button>
     </Card>
   );

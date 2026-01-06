@@ -1,0 +1,451 @@
+{
+  "common": {
+    "back": "Back",
+    "close": "Close",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "yes": "Yes",
+    "no": "No",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "add": "Add",
+    "remove": "Remove",
+    "select": "Select",
+    "next": "Next",
+    "previous": "Previous",
+    "skip": "Skip",
+    "none": "None"
+  },
+  "pages": {
+    "index": {
+      "title": "Player List",
+      "noPlayers": "No players added yet",
+      "addPlayerPlaceholder": "Enter player name...",
+      "selectRoles": "Select Roles",
+      "clearLogs": "Clear Logs",
+      "clearLogsConfirm": "Are you sure you want to clear logs?",
+      "clearLogsDescription": "All logs and game history will be cleared. Players and roles will be preserved.",
+      "clearLogsYes": "Yes, clear"
+    },
+    "selectRoles": {
+      "title": "Number of Players",
+      "playersCount": "players",
+      "townRoles": "Town Roles",
+      "mafiaRoles": "Mafia Roles",
+      "neutralRoles": "Neutral Roles",
+      "distributeRoles": "Distribute Roles",
+      "noRolesSelected": "No roles selected"
+    },
+    "revealRoles": {
+      "title": "Reveal Roles to Players",
+      "instruction": "Click on each player's name to see their role",
+      "oneTimeOnly": "Each role will only be shown once",
+      "noPlayers": "No players exist",
+      "revealed": "Revealed",
+      "noRole": "No role",
+      "clickToReveal": "Click",
+      "allRevealed": "All roles have been revealed",
+      "goToDashboard": "You can now go to the dashboard and start the game",
+      "goToDashboardButton": "Go to Dashboard"
+    },
+    "dashboard": {
+      "title": "Dashboard",
+      "alive": "Alive",
+      "playerName": "Player Name",
+      "role": "Role",
+      "statistics": "Statistics",
+      "alivePlayers": "Alive Players",
+      "deadPlayers": "Dead Players",
+      "townCount": "Town",
+      "mafiaCount": "Mafia",
+      "neutralCount": "Neutral",
+      "actions": "Actions",
+      "startNight": "Start Night",
+      "startDay": "Start Day",
+      "managePlayers": "Manage Players",
+      "viewLogs": "View Logs",
+      "backConfirmation": {
+        "title": "Confirm Exit",
+        "message": "Are you sure you want to leave the dashboard?"
+      }
+    },
+    "night": {
+      "title": "Night",
+      "nightNumber": "Night",
+      "activeRoles": "Active Roles (by priority)",
+      "noActiveRoles": "No active roles for this night.",
+      "startAction": "Start Action",
+      "selectTarget": "Select Target",
+      "skipAction": "Skip",
+      "endNight": "End Night → Start Day",
+      "noTargetSelected": "No target selected"
+    },
+    "day": {
+      "title": "Day",
+      "dayNumber": "Day",
+      "votingPhase": "Voting Phase",
+      "alivePlayers": "Alive Players",
+      "noAlivePlayers": "No alive players exist.",
+      "gameShouldEnd": "Game should end",
+      "checkGameStatus": "Check Game Status",
+      "voting": "Voting",
+      "votes": "votes",
+      "execute": "Execute",
+      "clearVotes": "Clear All Votes",
+      "endDay": "End Day → Start Night"
+    },
+    "players": {
+      "title": "Player Management",
+      "noPlayers": "No players exist"
+    },
+    "logs": {
+      "title": "Game History and Logs",
+      "noLogs": "No logs recorded yet"
+    },
+    "gameOver": {
+      "title": "Game Over",
+      "winner": "Winner",
+      "mafiaWins": "Mafia Wins",
+      "townWins": "Town Wins",
+      "neutralWins": "Neutral Wins",
+      "newGame": "New Game"
+    },
+    "settings": {
+      "title": "Settings",
+      "language": "Language",
+      "theme": "Theme",
+      "light": "Light",
+      "dark": "Dark",
+      "persian": "Persian",
+      "english": "English"
+    }
+  },
+  "components": {
+    "actionHistory": {
+      "title": "Action History",
+      "noActions": "No actions performed yet",
+      "on": "on",
+      "performed": "performed",
+      "by": "by",
+      "target": "target"
+    },
+    "keyboardShortcuts": {
+      "title": "Keyboard Shortcuts",
+      "button": "Shortcuts",
+      "shortcuts": {
+        "N": "Next action/night/day",
+        "D": "Next day (from night page)",
+        "S": "Skip current action",
+        "Space": "Play/pause music (night page)",
+        "C": "Clear all votes (day page)",
+        "E": "Execute player (day page)",
+        "B": "Go back to previous page",
+        "Backspace": "Go back to previous page",
+        "?": "Show/hide this guide",
+        "Esc": "Close modals",
+        "Ctrl+S": "Save game state (auto)"
+      }
+    },
+    "musicPlayer": {
+      "title": "Night Music",
+      "playing": "Playing",
+      "paused": "Paused",
+      "selectMusic": "Select Music",
+      "addMusic": "Add Music",
+      "savedMusics": "Saved Music",
+      "play": "Play",
+      "pause": "Pause",
+      "stop": "Stop",
+      "volume": "Volume",
+      "selectAudioFile": "Select an audio file to play during the night",
+      "selectFromList": "Select a song from the list above",
+      "invalidFile": "Please select a valid audio file"
+    },
+    "roleDescriptionModal": {
+      "nightPower": "Night Power",
+      "dayPower": "Day Power",
+      "passivePower": "Passive Power",
+      "understood": "Got it"
+    }
+  },
+  "phases": {
+    "Night": "Night",
+    "Day": "Day",
+    "Setup": "Setup",
+    "GameOver": "Game Over"
+  },
+  "abilities": {
+    "kill": "Kill",
+    "protect": "Protect",
+    "investigate": "Investigate",
+    "block": "Block",
+    "silence": "Silence",
+    "recruit": "Recruit",
+    "douse": "Douse",
+    "watch": "Watch",
+    "track": "Track",
+    "transport": "Transport",
+    "alert": "Alert",
+    "bite": "Bite",
+    "clean": "Clean",
+    "forge": "Forge",
+    "frame": "Frame",
+    "disguise": "Disguise",
+    "blackmail": "Blackmail",
+    "hypnotize": "Hypnotize",
+    "reveal": "Reveal",
+    "execute": "Execute",
+    "seance": "Seance",
+    "revive": "Revive",
+    "remember": "Remember",
+    "vest": "Vest",
+    "infect": "Infect"
+  },
+  "abilityVerbs": {
+    "kill": "killed",
+    "protect": "protected",
+    "investigate": "investigated",
+    "block": "blocked",
+    "silence": "silenced",
+    "recruit": "recruited",
+    "douse": "doused",
+    "watch": "watched",
+    "track": "tracked",
+    "transport": "transported",
+    "alert": "alerted",
+    "bite": "bit",
+    "clean": "cleaned",
+    "forge": "forged",
+    "frame": "framed",
+    "disguise": "disguised as",
+    "blackmail": "blackmailed",
+    "hypnotize": "hypnotized",
+    "reveal": "revealed",
+    "execute": "executed",
+    "seance": "performed seance",
+    "revive": "revived",
+    "remember": "remembered",
+    "vest": "used vest",
+    "infect": "infected"
+  },
+  "passiveAbilities": {
+    "detective_immune": "Immune to Detective",
+    "first_attack_immune": "Immune to First Attack",
+    "double_vote": "Double Vote",
+    "win_on_execution": "Win on Execution",
+    "haunt_on_death": "Haunt on Death",
+    "immune_one_attack": "Immune to One Attack",
+    "explode_on_death": "Explode on Death",
+    "shoot_on_death": "Shoot on Death",
+    "full_moon_kill": "Kill on Full Moon",
+    "win_on_target_execution": "Win on Target Execution",
+    "become_jester": "Become Jester",
+    "win_on_survival": "Win on Survival",
+    "win_on_target_survival": "Win on Target Survival",
+    "become_pestilence": "Become Pestilence",
+    "see_mafia_chat": "See Mafia Chat",
+    "know_mafia_members": "Know Mafia Members",
+    "immune_to_execution": "Immune to Execution",
+    "die_if_not_voted": "Die if Not Voted"
+  },
+  "gameLogs": {
+    "playerAdded": "Player {{name}} added",
+    "playerRemoved": "Player {{name}} removed",
+    "phaseChanged": "Phase changed to {{phase}}",
+    "nightStarted": "Night {{number}} started",
+    "dayStarted": "Day {{number}} started",
+    "voteCast": "{{voter}} voted for {{target}}",
+    "playerKilled": "{{target}} was killed by {{actor}}",
+    "playerProtected": "{{target}} was protected by {{actor}}",
+    "playerInvestigated": "{{target}} was investigated by {{actor}}",
+    "playerBlocked": "{{target}} was blocked by {{actor}}",
+    "playerSilenced": "{{target}} was silenced by {{actor}}",
+    "playerRecruited": "{{target}} was recruited to cult by {{actor}}",
+    "playerDoused": "{{target}} was doused by {{actor}}",
+    "playerWatched": "{{actor}} watched {{target}}",
+    "playerTracked": "{{actor}} tracked {{target}}",
+    "playersTransported": "{{actor}} transported players",
+    "alertGiven": "{{actor}} gave alert",
+    "playerBitten": "{{target}} was bitten by {{actor}}",
+    "playerCleaned": "{{target}} was cleaned by {{actor}}",
+    "willForged": "{{target}}'s will was forged by {{actor}}",
+    "playerFramed": "{{target}} was framed by {{actor}}",
+    "playerDisguised": "{{actor}} disguised as {{target}}",
+    "playerBlackmailed": "{{target}} was blackmailed by {{actor}}",
+    "playerHypnotized": "{{target}} was hypnotized by {{actor}}",
+    "vestUsed": "{{actor}} used vest",
+    "playerInfected": "{{target}} was infected by {{actor}}"
+  },
+  "roles": {
+    "mafia": {
+      "name": "Mafia",
+      "description": "Core mafia member. Kills one person each night."
+    },
+    "godfather": {
+      "name": "Godfather",
+      "description": "Leader of the mafia. Appears innocent to detective. Immune to first attack."
+    },
+    "detective": {
+      "name": "Detective",
+      "description": "Investigates one player each night to find out their team."
+    },
+    "doctor": {
+      "name": "Doctor",
+      "description": "Protects one player from death each night."
+    },
+    "vigilante": {
+      "name": "Vigilante",
+      "description": "Can kill one player each night. Has limited uses."
+    },
+    "mayor": {
+      "name": "Mayor",
+      "description": "Their vote counts as two votes. Can reveal themselves during the day."
+    },
+    "judge": {
+      "name": "Judge",
+      "description": "Can execute one player during the day phase."
+    },
+    "jester": {
+      "name": "Jester",
+      "description": "Wins if executed by town. Can haunt one player after death."
+    },
+    "serial_killer": {
+      "name": "Serial Killer",
+      "description": "Kills one player each night. Immune to one attack."
+    },
+    "cult_leader": {
+      "name": "Cult Leader",
+      "description": "Recruits one player to cult each night. Wins when all alive players are cult members."
+    },
+    "bodyguard": {
+      "name": "Bodyguard",
+      "description": "Protects one player each night. Dies if target is attacked."
+    },
+    "silencer": {
+      "name": "Silencer",
+      "description": "Silences one player each night, preventing them from speaking."
+    },
+    "roleblocker": {
+      "name": "Roleblocker",
+      "description": "Blocks one player's night ability each night."
+    },
+    "bomb": {
+      "name": "Bomb",
+      "description": "When killed, kills attacker and nearby players."
+    },
+    "hunter": {
+      "name": "Hunter",
+      "description": "When killed, shoots one player of their choice."
+    },
+    "arsonist": {
+      "name": "Arsonist",
+      "description": "Douses players with gasoline each night. Can ignite and kill all doused players."
+    },
+    "sheriff": {
+      "name": "Sheriff",
+      "description": "Investigates one player each night. Gets different results than detective."
+    },
+    "lookout": {
+      "name": "Lookout",
+      "description": "Watches one player each night to see who visits them."
+    },
+    "tracker": {
+      "name": "Tracker",
+      "description": "Tracks one player each night to see who they visit."
+    },
+    "spy": {
+      "name": "Spy",
+      "description": "Sees mafia chat and knows who mafia members are."
+    },
+    "medium": {
+      "name": "Medium",
+      "description": "Can talk with dead players once per game."
+    },
+    "retributionist": {
+      "name": "Retributionist",
+      "description": "Can revive one dead town member once per game."
+    },
+    "escort": {
+      "name": "Escort",
+      "description": "Blocks one player each night."
+    },
+    "transporter": {
+      "name": "Transporter",
+      "description": "Swaps two players each night, redirecting actions."
+    },
+    "veteran": {
+      "name": "Veteran",
+      "description": "Can alert at night and kill all visitors. Has limited uses."
+    },
+    "vampire": {
+      "name": "Vampire",
+      "description": "Bites one player each night. Bitten players become vampires."
+    },
+    "werewolf": {
+      "name": "Werewolf",
+      "description": "Kills one player every other night. Kills all visitors on full moon nights."
+    },
+    "executioner": {
+      "name": "Executioner",
+      "description": "Wins if target is executed by town. Becomes jester if target dies another way."
+    },
+    "survivor": {
+      "name": "Survivor",
+      "description": "Has protective vests to protect from attacks. Wins by surviving."
+    },
+    "amnesiac": {
+      "name": "Amnesiac",
+      "description": "Doesn't know their role. Can remember a dead player's role."
+    },
+    "guardian_angel": {
+      "name": "Guardian Angel",
+      "description": "Protects a target player. Wins if target survives."
+    },
+    "plaguebearer": {
+      "name": "Plaguebearer",
+      "description": "Infects one player each night. Becomes pestilence when all are infected."
+    },
+    "janitor": {
+      "name": "Janitor",
+      "description": "Cleans one player each night, hiding their role and will."
+    },
+    "forger": {
+      "name": "Forger",
+      "description": "Forges one player's will each night."
+    },
+    "consigliere": {
+      "name": "Consigliere",
+      "description": "Investigates one player each night to find their exact role."
+    },
+    "consort": {
+      "name": "Consort",
+      "description": "Blocks one player each night."
+    },
+    "framer": {
+      "name": "Framer",
+      "description": "Frames one player each night, showing them as mafia to investigators."
+    },
+    "disguiser": {
+      "name": "Disguiser",
+      "description": "Disguises as a dead player each night."
+    },
+    "blackmailer": {
+      "name": "Blackmailer",
+      "description": "Blackmails one player each night, silencing them."
+    },
+    "hypnotist": {
+      "name": "Hypnotist",
+      "description": "Hypnotizes one player each night, giving false investigation results."
+    },
+    "village_idiot": {
+      "name": "Village Idiot",
+      "description": "Cannot be executed by vote. Dies if not voted."
+    },
+    "town_innocent": {
+      "name": "Town Innocent",
+      "description": "Core town member with no special powers."
+    }
+  }
+}
+

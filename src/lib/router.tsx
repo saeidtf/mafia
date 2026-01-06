@@ -9,6 +9,7 @@ import { PlayersComponent } from '../routes/players';
 import { LogsComponent } from '../routes/logs';
 import { GameOverComponent } from '../routes/game-over';
 import { RevealRolesComponent } from '../routes/reveal-roles';
+import { SettingsComponent } from '../routes/settings';
 
 const rootRoute = createRootRoute({
   component: RootComponent,
@@ -68,6 +69,12 @@ const revealRolesRoute = createRoute({
   component: RevealRolesComponent,
 });
 
+const settingsRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/settings',
+  component: SettingsComponent,
+});
+
 const routeTree = rootRoute.addChildren([
   indexRoute,
   selectRolesRoute,
@@ -78,6 +85,7 @@ const routeTree = rootRoute.addChildren([
   playersRoute,
   logsRoute,
   gameOverRoute,
+  settingsRoute,
 ]);
 
 export const router = createRouter({ routeTree });
